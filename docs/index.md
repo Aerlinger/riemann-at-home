@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-03T15:55:50Z
+- Updated: 2026-12-03T16:10:41Z
 
 ## Totals
 
@@ -102,8 +102,8 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 
 ### Building now
 
-- alvarezjuan (github.com/alvarezjuan): 160,692 of 175,187 17M modules (91.7%), 13th Gen Intel(R) Core(TM) i9-13900H
-- tgragnato (github.com/tgragnato): 150,620 of 175,187 17M modules (86.0%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- alvarezjuan (github.com/alvarezjuan): 160,730 of 175,187 17M modules (91.7%), 13th Gen Intel(R) Core(TM) i9-13900H
+- tgragnato (github.com/tgragnato): 150,626 of 175,187 17M modules (86.0%), Intel(R) Celeron(R) J6413 @ 1.80GHz
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
 - jimjones: 65,028 of 175,187 17M modules (37.1%), Apple M2 Pro
 - Scottl4-lab (github.com/Scottl4-lab): 267 of 803 300K modules (33.3%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
@@ -114,7 +114,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - beammeupscottyyy: 24,519 of 175,187 17M modules (14.0%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
 - beammeupscottyyy: 18,636 of 175,187 17M modules (10.6%), Apple M3 Pro
-- econman-aristotle (github.com/econman-aristotle): 9,831 of 175,187 17M modules (5.6%), 13th Gen Intel(R) Core(TM) i7-13700
+- econman-aristotle (github.com/econman-aristotle): 9,874 of 175,187 17M modules (5.6%), 13th Gen Intel(R) Core(TM) i7-13700
 - beammeupscottyyy: 44 of 803 300K modules (5.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - Aerlinger (github.com/Aerlinger): 3,793 of 175,187 17M modules (2.2%), Apple M5 Pro
 - sergey9295 (github.com/sergey9295): 441 of 175,187 17M modules (0.3%), AMD Ryzen 5 5600X 6-Core Processor
