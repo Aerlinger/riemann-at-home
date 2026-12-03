@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-03T16:55:04Z
+- Updated: 2026-12-03T17:09:59Z
 
 ## Totals
 
@@ -114,7 +114,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - beammeupscottyyy: 24,519 of 175,187 17M modules (14.0%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
 - beammeupscottyyy: 18,636 of 175,187 17M modules (10.6%), Apple M3 Pro
-- econman-aristotle (github.com/econman-aristotle): 9,995 of 175,187 17M modules (5.7%), 13th Gen Intel(R) Core(TM) i7-13700
+- econman-aristotle (github.com/econman-aristotle): 10,139 of 175,187 17M modules (5.8%), 13th Gen Intel(R) Core(TM) i7-13700
 - beammeupscottyyy: 44 of 803 300K modules (5.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - Aerlinger (github.com/Aerlinger): 3,793 of 175,187 17M modules (2.2%), Apple M5 Pro
 - sergey9295 (github.com/sergey9295): 441 of 175,187 17M modules (0.3%), AMD Ryzen 5 5600X 6-Core Processor
@@ -181,7 +181,7 @@ Signatures so far: 70, in the order they first finished.
 - talonius (first finished 2026-11-26, added from their build record): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, 300K EXPORT REPRODUCED
 - apoland (signed 2026-11-27): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, RE-CHECKED: con-leche, RE-CHECKED: nanoda
 - cardoso-neto (first finished 2026-11-26, added from their build record): 17M BUILT, 300K BUILT
-- lupine.sh (signed 2026-11-26): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, RE-CHECKED: con-leche, RE-CHECKED: nanoda
+- lupine.sh (signed 2026-11-26): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, RE-CHECKED: con-leche, RE-CHECKED: nanoda, 300K EXPORT REPRODUCED
 - Genbox (signed 2026-11-27): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, RE-CHECKED: con-leche, 300K EXPORT REPRODUCED
 - signal-11 (first finished 2026-11-26, added from their build record): 300K BUILT
 - jk563 (first finished 2026-11-26, added from their build record): 300K BUILT
