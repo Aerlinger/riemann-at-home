@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-04T00:36:57Z
+- Updated: 2026-12-04T00:47:14Z
 
 ## Totals
 
@@ -91,7 +91,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 61. Emanuel Avendano G - CR: 300K: all 803 modules in 1.1 h, AMD Ryzen 9 5950X 16-Core Processor
 62. Palmer-LOL (github.com/Palmer-LOL): 300K: all 803 modules in 5.8 h, 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz
 63. matematicaabierta: 300K: all 803 modules in 13.8 h, Apple M1
-64. beammeupscottyyy: 300K: all 803 modules in 11.6 h, Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+64. beammeupscottyyy (github.com/beammeupscottyyy): 300K: all 803 modules in 11.6 h, Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 65. Nico: 300K: all 803 modules in 42.4 h, Apple M5
 66. Invinceicube (github.com/Invinceicube): 300K: all 803 modules in 14.2 h, Apple M4
 67. Gurisatti (github.com/Gurisatti): 300K: all 803 modules in 1.5 h, Intel(R) Core(TM) Ultra 7 258V
@@ -102,8 +102,8 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 
 ### Building now
 
-- alvarezjuan (github.com/alvarezjuan): 161,048 of 175,187 17M modules (91.9%), 13th Gen Intel(R) Core(TM) i9-13900H
-- tgragnato (github.com/tgragnato): 150,810 of 175,187 17M modules (86.1%), Intel(R) Celeron(R) J6413 @ 1.80GHz
+- alvarezjuan (github.com/alvarezjuan): 161,051 of 175,187 17M modules (91.9%), 13th Gen Intel(R) Core(TM) i9-13900H
+- tgragnato (github.com/tgragnato): 150,811 of 175,187 17M modules (86.1%), Intel(R) Celeron(R) J6413 @ 1.80GHz
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
 - jimjones: 65,028 of 175,187 17M modules (37.1%), Apple M2 Pro
 - Scottl4-lab (github.com/Scottl4-lab): 294 of 803 300K modules (36.6%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
@@ -111,11 +111,11 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Carl Aza: 135 of 803 300K modules (16.8%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
 - Gurisatti (github.com/Gurisatti): 29,427 of 175,187 17M modules (16.8%), Intel(R) Core(TM) Ultra 7 258V
 - brothberg (github.com/brothberg): 116 of 803 300K modules (14.4%), Apple M1
-- beammeupscottyyy: 24,519 of 175,187 17M modules (14.0%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+- beammeupscottyyy (github.com/beammeupscottyyy): 24,519 of 175,187 17M modules (14.0%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - framiere (github.com/framiere): 21,921 of 175,187 17M modules (12.5%), Apple M4 Pro
-- beammeupscottyyy: 18,636 of 175,187 17M modules (10.6%), Apple M3 Pro
-- econman-aristotle (github.com/econman-aristotle): 11,781 of 175,187 17M modules (6.7%), 13th Gen Intel(R) Core(TM) i7-13700
-- beammeupscottyyy: 44 of 803 300K modules (5.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
+- beammeupscottyyy (github.com/beammeupscottyyy): 18,636 of 175,187 17M modules (10.6%), Apple M3 Pro
+- econman-aristotle (github.com/econman-aristotle): 11,861 of 175,187 17M modules (6.8%), 13th Gen Intel(R) Core(TM) i7-13700
+- beammeupscottyyy (github.com/beammeupscottyyy): 44 of 803 300K modules (5.5%), Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz
 - Aerlinger (github.com/Aerlinger): 3,793 of 175,187 17M modules (2.2%), Apple M5 Pro
 - sergey9295 (github.com/sergey9295): 441 of 175,187 17M modules (0.3%), AMD Ryzen 5 5600X 6-Core Processor
 - luvchurchill (github.com/luvchurchill): 1 of 175,187 17M modules (0.0%), Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz
