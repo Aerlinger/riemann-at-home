@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T06:19:21Z",
+ "generated": "2026-12-05T06:34:02Z",
  "n": 175187,
  "libraries": [
   [
@@ -3166,12 +3166,11 @@
   }
  ],
  "latest": {
-  "name": "Scottl4-lab",
-  "who": "Scottl4-lab",
-  "modules": 432,
-  "recorded": "2026-12-05T06:16:31Z",
-  "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
-  "proof": "300k"
+  "name": "alvarezjuan",
+  "who": "alvarezjuan",
+  "modules": 175182,
+  "recorded": "2026-12-05T06:30:35Z",
+  "machine": "13th Gen Intel(R) Core(TM) i9-13900H"
  },
  "running": [
   {
@@ -3212,7 +3211,7 @@
    "build_id": "56f54b94b713e498",
    "machine": "13th Gen Intel(R) Core(TM) i9-13900H",
    "modules": 175182,
-   "recorded": "2026-12-05T06:09:51Z"
+   "recorded": "2026-12-05T06:30:35Z"
   },
   {
    "name": "tgragnato",
@@ -3220,7 +3219,7 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 151679,
-   "recorded": "2026-12-05T06:14:54Z"
+   "recorded": "2026-12-05T06:25:36Z"
   },
   {
    "name": "bha",
@@ -3236,7 +3235,7 @@
    "build_id": "9e4a1502e90ae909",
    "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
    "modules": 432,
-   "recorded": "2026-12-05T06:16:31Z",
+   "recorded": "2026-12-05T06:26:41Z",
    "proof": "300k"
   },
   {
@@ -3258,7 +3257,7 @@
    "who": null,
    "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
    "modules": 167,
-   "recorded": "2026-12-05T06:16:09Z",
+   "recorded": "2026-12-05T06:26:28Z",
    "proof": "300k"
   },
   {
@@ -5655,7 +5654,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-05T06:04:41Z",
+  "since": "2026-12-05T06:19:21Z",
   "gaps": []
  }
 }
