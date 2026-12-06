@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T14:53:33Z",
+ "generated": "2026-12-06T15:08:19Z",
  "n": 175187,
  "libraries": [
   [
@@ -3058,7 +3058,7 @@
    "since": "2026-11-28T19:31:31Z",
    "proofs": {
     "300k": {
-     "modules": 607,
+     "modules": 611,
      "n": 803,
      "whole": false,
      "finished": null,
@@ -3166,11 +3166,12 @@
   }
  ],
  "latest": {
-  "name": "tgragnato",
-  "who": "tgragnato",
-  "modules": 152772,
-  "recorded": "2026-12-06T14:51:42Z",
-  "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz"
+  "name": "Carl Aza",
+  "who": null,
+  "modules": 202,
+  "recorded": "2026-12-06T15:07:22Z",
+  "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+  "proof": "300k"
  },
  "running": [
   {
@@ -3211,7 +3212,7 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 152772,
-   "recorded": "2026-12-06T14:51:42Z"
+   "recorded": "2026-12-06T15:02:24Z"
   },
   {
    "name": "bha",
@@ -3226,8 +3227,8 @@
    "who": "Scottl4-lab",
    "build_id": "9e4a1502e90ae909",
    "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
-   "modules": 607,
-   "recorded": "2026-12-06T14:44:39Z",
+   "modules": 611,
+   "recorded": "2026-12-06T15:04:55Z",
    "proof": "300k"
   },
   {
@@ -3249,7 +3250,7 @@
    "who": null,
    "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
    "modules": 202,
-   "recorded": "2026-12-06T14:45:20Z",
+   "recorded": "2026-12-06T15:07:22Z",
    "proof": "300k"
   },
   {
@@ -5650,13 +5651,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-06T14:38:55Z",
-  "gaps": [
-   110655,
-   8,
-   4,
-   926,
-   1
-  ]
+  "since": "2026-12-06T14:53:33Z",
+  "gaps": []
  }
 }
