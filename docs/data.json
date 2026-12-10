@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T02:46:08Z",
+ "generated": "2026-12-10T03:00:53Z",
  "n": 175187,
  "libraries": [
   [
@@ -3177,7 +3177,7 @@
   "name": "Carl Aza",
   "who": null,
   "modules": 260,
-  "recorded": "2026-12-10T02:44:50Z",
+  "recorded": "2026-12-10T02:54:58Z",
   "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
   "proof": "300k"
  },
@@ -3236,7 +3236,7 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 163531,
-   "recorded": "2026-12-10T02:43:09Z"
+   "recorded": "2026-12-10T02:54:22Z"
   },
   {
    "name": "Scottl4-lab",
@@ -3244,7 +3244,7 @@
    "build_id": "9e4a1502e90ae909",
    "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
    "modules": 722,
-   "recorded": "2026-12-10T02:40:10Z",
+   "recorded": "2026-12-10T02:50:28Z",
    "proof": "300k"
   },
   {
@@ -3267,7 +3267,7 @@
    "who": null,
    "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
    "modules": 260,
-   "recorded": "2026-12-10T02:44:50Z",
+   "recorded": "2026-12-10T02:54:58Z",
    "proof": "300k"
   },
   {
@@ -3341,7 +3341,7 @@
    "build_id": "f909ffdb49971e82",
    "machine": "Apple M5 Pro",
    "modules": 3793,
-   "recorded": "2026-12-09T21:36:44Z"
+   "recorded": "2026-12-10T02:52:33Z"
   },
   {
    "name": "sergey9295",
@@ -5680,11 +5680,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-10T02:31:26Z",
-  "gaps": [
-   71248,
-   15737,
-   25307
-  ]
+  "since": "2026-12-10T02:46:08Z",
+  "gaps": []
  }
 }
