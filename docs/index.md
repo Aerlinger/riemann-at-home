@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-11T18:11:40Z
+- Updated: 2026-12-11T18:26:39Z
 
 ## Totals
 
@@ -215,7 +215,7 @@ Signatures so far: 70, in the order they first finished.
 - kazwoot (first finished 2026-11-27, added from their build record): 300K BUILT
 - karimbacchus (first finished 2026-11-27, added from their build record): 300K BUILT
 - cyamba (first finished 2026-11-27, added from their build record): 300K BUILT
-- alvarezjuan (first finished 2026-11-27, added from their build record): 17M BUILT, 300K BUILT, 300K EXPORT REPRODUCED
+- alvarezjuan (signed 2026-12-11): 17M BUILT, 300K BUILT, 300K EXPORT REPRODUCED
 - oliverweissl (signed 2026-11-27): 17M BUILT, 300K BUILT
 - Banguswangus (signed 2026-11-27): 300K BUILT, 300K EXPORT REPRODUCED
 - BenediktO (signed 2026-11-27): 300K BUILT, 300K EXPORT REPRODUCED

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T18:11:40Z",
+ "generated": "2026-12-11T18:26:39Z",
  "n": 175187,
  "libraries": [
   [
@@ -3166,11 +3166,11 @@
   }
  ],
  "latest": {
-  "name": "tgragnato",
-  "who": "tgragnato",
-  "modules": 175182,
-  "recorded": "2026-12-11T18:08:40Z",
-  "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz"
+  "name": "Aerlinger",
+  "who": "Aerlinger",
+  "modules": 3793,
+  "recorded": "2026-12-11T18:19:36Z",
+  "machine": "Apple M5 Pro"
  },
  "running": [
   {
@@ -3211,7 +3211,7 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175182,
-   "recorded": "2026-12-11T18:08:40Z"
+   "recorded": "2026-12-11T18:19:18Z"
   },
   {
    "name": "Scottl4-lab",
@@ -3219,7 +3219,7 @@
    "build_id": "9e4a1502e90ae909",
    "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
    "modules": 796,
-   "recorded": "2026-12-11T18:07:08Z",
+   "recorded": "2026-12-11T18:17:21Z",
    "proof": "300k"
   },
   {
@@ -3316,7 +3316,7 @@
    "build_id": "f909ffdb49971e82",
    "machine": "Apple M5 Pro",
    "modules": 3793,
-   "recorded": "2026-12-11T16:09:07Z"
+   "recorded": "2026-12-11T18:19:36Z"
   },
   {
    "name": "sergey9295",
@@ -4436,8 +4436,8 @@
    "level": 1,
    "checkers": [],
    "machine": "13th Gen Intel(R) Core(TM) i9-13900H",
-   "signed": "2026-11-27T17:50:11Z",
-   "via": "record"
+   "signed": "2026-12-11T16:01:21Z",
+   "via": "signed"
   },
   {
    "who": "oliverweissl",
@@ -5655,7 +5655,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-11T17:57:00Z",
+  "since": "2026-12-11T18:11:40Z",
   "gaps": []
  }
 }
