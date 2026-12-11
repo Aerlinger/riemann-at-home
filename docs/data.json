@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T23:05:35Z",
+ "generated": "2026-12-11T23:20:15Z",
  "n": 175187,
  "libraries": [
   [
@@ -3166,12 +3166,11 @@
   }
  ],
  "latest": {
-  "name": "Scottl4-lab",
-  "who": "Scottl4-lab",
-  "modules": 799,
-  "recorded": "2026-12-11T23:03:07Z",
-  "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
-  "proof": "300k"
+  "name": "tgragnato",
+  "who": "tgragnato",
+  "modules": 175183,
+  "recorded": "2026-12-11T23:16:48Z",
+  "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz"
  },
  "running": [
   {
@@ -3212,7 +3211,7 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175183,
-   "recorded": "2026-12-11T22:55:40Z"
+   "recorded": "2026-12-11T23:16:48Z"
   },
   {
    "name": "Scottl4-lab",
@@ -3220,7 +3219,7 @@
    "build_id": "9e4a1502e90ae909",
    "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
    "modules": 799,
-   "recorded": "2026-12-11T23:03:07Z",
+   "recorded": "2026-12-11T23:13:17Z",
    "proof": "300k"
   },
   {
@@ -3243,7 +3242,7 @@
    "who": null,
    "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
    "modules": 298,
-   "recorded": "2026-12-11T22:58:03Z",
+   "recorded": "2026-12-11T23:08:34Z",
    "proof": "300k"
   },
   {
@@ -5656,7 +5655,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-11T22:50:59Z",
+  "since": "2026-12-11T23:05:35Z",
   "gaps": []
  }
 }
