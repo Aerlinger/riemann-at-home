@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T15:29:39Z",
+ "generated": "2026-12-11T15:44:20Z",
  "n": 175187,
  "libraries": [
   [
@@ -3036,7 +3036,7 @@
    "since": "2026-11-28T19:31:31Z",
    "proofs": {
     "300k": {
-     "modules": 791,
+     "modules": 793,
      "n": 803,
      "whole": false,
      "finished": null,
@@ -3174,11 +3174,12 @@
   }
  ],
  "latest": {
-  "name": "Aerlinger",
-  "who": "Aerlinger",
-  "modules": 3793,
-  "recorded": "2026-12-11T15:28:50Z",
-  "machine": "Apple M5 Pro"
+  "name": "Scottl4-lab",
+  "who": "Scottl4-lab",
+  "modules": 793,
+  "recorded": "2026-12-11T15:43:55Z",
+  "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
+  "proof": "300k"
  },
  "running": [
   {
@@ -3235,15 +3236,15 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175181,
-   "recorded": "2026-12-11T15:28:45Z"
+   "recorded": "2026-12-11T15:39:22Z"
   },
   {
    "name": "Scottl4-lab",
    "who": "Scottl4-lab",
    "build_id": "9e4a1502e90ae909",
    "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
-   "modules": 791,
-   "recorded": "2026-12-11T15:23:14Z",
+   "modules": 793,
+   "recorded": "2026-12-11T15:43:55Z",
    "proof": "300k"
   },
   {
@@ -3340,7 +3341,7 @@
    "build_id": "f909ffdb49971e82",
    "machine": "Apple M5 Pro",
    "modules": 3793,
-   "recorded": "2026-12-11T15:28:50Z"
+   "recorded": "2026-12-11T15:38:54Z"
   },
   {
    "name": "sergey9295",
@@ -5679,7 +5680,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-11T15:14:57Z",
+  "since": "2026-12-11T15:29:39Z",
   "gaps": []
  }
 }
