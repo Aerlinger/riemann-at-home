@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T17:42:19Z",
+ "generated": "2026-12-11T17:57:00Z",
  "n": 175187,
  "libraries": [
   [
@@ -3169,7 +3169,7 @@
   "name": "tgragnato",
   "who": "tgragnato",
   "modules": 175182,
-  "recorded": "2026-12-11T17:36:37Z",
+  "recorded": "2026-12-11T17:47:12Z",
   "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz"
  },
  "running": [
@@ -3211,7 +3211,7 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175182,
-   "recorded": "2026-12-11T17:36:37Z"
+   "recorded": "2026-12-11T17:47:12Z"
   },
   {
    "name": "Scottl4-lab",
@@ -3219,7 +3219,7 @@
    "build_id": "9e4a1502e90ae909",
    "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
    "modules": 796,
-   "recorded": "2026-12-11T17:36:25Z",
+   "recorded": "2026-12-11T17:46:41Z",
    "proof": "300k"
   },
   {
@@ -5655,7 +5655,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-11T17:27:32Z",
+  "since": "2026-12-11T17:42:19Z",
   "gaps": []
  }
 }
