@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T15:59:08Z",
+ "generated": "2026-12-11T16:13:56Z",
  "n": 175187,
  "libraries": [
   [
@@ -1466,14 +1466,6 @@
     }
    },
    "tier": "17m+300k",
-   "export": {
-    "bytes": 0,
-    "total": 61570595788,
-    "seconds": 1816,
-    "done": false,
-    "left_seconds": null,
-    "peak_memory_gb": 27.3
-   },
    "first_whole_proof_rank": 34
   },
   {
@@ -3174,11 +3166,11 @@
   }
  ],
  "latest": {
-  "name": "Aerlinger",
-  "who": "Aerlinger",
-  "modules": 3793,
-  "recorded": "2026-12-11T15:59:02Z",
-  "machine": "Apple M5 Pro"
+  "name": "tgragnato",
+  "who": "tgragnato",
+  "modules": 175181,
+  "recorded": "2026-12-11T16:11:11Z",
+  "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz"
  },
  "running": [
   {
@@ -3214,28 +3206,12 @@
    }
   },
   {
-   "name": "alvarezjuan",
-   "who": "alvarezjuan",
-   "build_id": "56f54b94b713e498",
-   "machine": "13th Gen Intel(R) Core(TM) i9-13900H",
-   "modules": 175187,
-   "recorded": "2026-12-07T21:49:01Z",
-   "export": {
-    "bytes": 0,
-    "total": 61570595788,
-    "seconds": 1816,
-    "done": false,
-    "left_seconds": null,
-    "peak_memory_gb": 27.3
-   }
-  },
-  {
    "name": "tgragnato",
    "who": "tgragnato",
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175181,
-   "recorded": "2026-12-11T15:50:01Z"
+   "recorded": "2026-12-11T16:11:11Z"
   },
   {
    "name": "Scottl4-lab",
@@ -3243,7 +3219,7 @@
    "build_id": "9e4a1502e90ae909",
    "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
    "modules": 794,
-   "recorded": "2026-12-11T15:54:19Z",
+   "recorded": "2026-12-11T16:04:33Z",
    "proof": "300k"
   },
   {
@@ -3340,7 +3316,7 @@
    "build_id": "f909ffdb49971e82",
    "machine": "Apple M5 Pro",
    "modules": 3793,
-   "recorded": "2026-12-11T15:59:02Z"
+   "recorded": "2026-12-11T16:09:07Z"
   },
   {
    "name": "sergey9295",
@@ -5679,7 +5655,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-11T15:44:20Z",
+  "since": "2026-12-11T15:59:08Z",
   "gaps": []
  }
 }
