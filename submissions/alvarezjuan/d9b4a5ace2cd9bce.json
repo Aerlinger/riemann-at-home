@@ -26,6 +26,7 @@
     "Quot.sound"
   ],
   "final": true,
+  "sign_statement": true,
   "export_sha256": "baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1",
   "export_bytes": 4485867644,
   "export_exporter": "lean4export v4.35.0",
