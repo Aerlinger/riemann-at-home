@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T04:43:36Z",
+ "generated": "2026-12-12T04:58:24Z",
  "n": 175187,
  "libraries": [
   [
@@ -3166,12 +3166,11 @@
   }
  ],
  "latest": {
-  "name": "Scottl4-lab",
-  "who": "Scottl4-lab",
-  "modules": 802,
-  "recorded": "2026-12-12T04:39:08Z",
-  "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
-  "proof": "300k"
+  "name": "tgragnato",
+  "who": "tgragnato",
+  "modules": 175184,
+  "recorded": "2026-12-12T04:57:28Z",
+  "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz"
  },
  "running": [
   {
@@ -3212,7 +3211,7 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175184,
-   "recorded": "2026-12-12T04:36:05Z"
+   "recorded": "2026-12-12T04:57:28Z"
   },
   {
    "name": "Scottl4-lab",
@@ -3220,7 +3219,7 @@
    "build_id": "9e4a1502e90ae909",
    "machine": "Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz",
    "modules": 802,
-   "recorded": "2026-12-12T04:39:08Z",
+   "recorded": "2026-12-12T04:49:19Z",
    "proof": "300k"
   },
   {
@@ -5656,7 +5655,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-12T04:28:57Z",
+  "since": "2026-12-12T04:43:36Z",
   "gaps": []
  }
 }
