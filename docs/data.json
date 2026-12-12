@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T17:27:05Z",
+ "generated": "2026-12-12T17:41:52Z",
  "n": 175187,
  "libraries": [
   [
@@ -3088,7 +3088,7 @@
    "since": "2026-11-27T05:57:32Z",
    "proofs": {
     "300k": {
-     "modules": 298,
+     "modules": 334,
      "n": 803,
      "whole": false,
      "finished": null,
@@ -3166,11 +3166,11 @@
   }
  ],
  "latest": {
-  "name": "tgragnato",
-  "who": "tgragnato",
-  "modules": 175186,
-  "recorded": "2026-12-12T17:23:00Z",
-  "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz"
+  "name": "Aerlinger",
+  "who": "Aerlinger",
+  "modules": 3793,
+  "recorded": "2026-12-12T17:40:10Z",
+  "machine": "Apple M5 Pro"
  },
  "running": [
   {
@@ -3211,7 +3211,7 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175186,
-   "recorded": "2026-12-12T17:23:00Z"
+   "recorded": "2026-12-12T17:33:42Z"
   },
   {
    "name": "bha",
@@ -3222,19 +3222,19 @@
    "proof": "300k"
   },
   {
+   "name": "Carl Aza",
+   "who": null,
+   "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+   "modules": 334,
+   "recorded": "2026-12-12T17:38:57Z",
+   "proof": "300k"
+  },
+  {
    "name": "jimjones",
    "who": null,
    "machine": "Apple M2 Pro",
    "modules": 65028,
    "recorded": "2026-12-02T22:10:24Z"
-  },
-  {
-   "name": "Carl Aza",
-   "who": null,
-   "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
-   "modules": 298,
-   "recorded": "2026-12-11T23:08:34Z",
-   "proof": "300k"
   },
   {
    "name": "Warren Jennings",
@@ -3307,7 +3307,7 @@
    "build_id": "f909ffdb49971e82",
    "machine": "Apple M5 Pro",
    "modules": 3793,
-   "recorded": "2026-12-12T17:20:02Z"
+   "recorded": "2026-12-12T17:40:10Z"
   },
   {
    "name": "sergey9295",
@@ -5662,7 +5662,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-12T17:12:29Z",
+  "since": "2026-12-12T17:27:05Z",
   "gaps": []
  }
 }
