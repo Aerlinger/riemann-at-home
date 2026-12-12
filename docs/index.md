@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-12T06:56:14Z
+- Updated: 2026-12-12T07:11:05Z
 
 ## Totals
 
@@ -16,7 +16,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Modules built at least once: 175,187 of 175,187 (100.0%)
 - Modules built 3 or more times: 175,187
 - Whole proofs finished (17M): 34
-- Whole proofs finished (300K): 65
+- Whole proofs finished (300K): 66
 
 ## Leaderboard
 
@@ -99,11 +99,11 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 69. econman-aristotle (github.com/econman-aristotle): 300K: all 803 modules in 1.7 h, 13th Gen Intel(R) Core(TM) i7-13700
 70. kevin-chem (github.com/kevin-chem): 300K: all 803 modules in 0.2 h, 13th Gen Intel(R) Core(TM) i9-13900K
 71. NONEBBK (github.com/NONEBBK): 300K: all 803 modules in 17.0 h, Intel(R) Core(TM) Ultra 9 285H
+72. Scottl4-lab (github.com/Scottl4-lab): 300K: all 803 modules in 303 h, Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 
 ### Building now
 
-- tgragnato (github.com/tgragnato): 175,184 of 175,187 17M modules (100.0%), Intel(R) Celeron(R) J6413 @ 1.80GHz
-- Scottl4-lab (github.com/Scottl4-lab): 802 of 803 300K modules (99.9%), Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
+- tgragnato (github.com/tgragnato): 175,185 of 175,187 17M modules (100.0%), Intel(R) Celeron(R) J6413 @ 1.80GHz
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
 - jimjones: 65,028 of 175,187 17M modules (37.1%), Apple M2 Pro
 - Carl Aza: 298 of 803 300K modules (37.1%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
@@ -164,7 +164,7 @@ We do not certify the mathematics. That the theorems state the Riemann Hypothesi
 
 We join the Lean and Mathlib communities in congratulating Levent Alpöge.
 
-Signatures so far: 70, in the order they first finished.
+Signatures so far: 71, in the order they first finished.
 - xangma (signed 2026-11-25): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, 300K EXPORT REPRODUCED
 - jasonhansel (signed 2026-11-23): 17M BUILT, EXPORT REPRODUCED, RE-CHECKED: con-leche
 - derek-blanchette (signed 2026-11-23): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, 300K EXPORT REPRODUCED
@@ -235,6 +235,7 @@ Signatures so far: 70, in the order they first finished.
 - econman-aristotle (first finished 2026-11-30, added from their build record): 300K BUILT, 300K EXPORT REPRODUCED
 - kevin-chem (signed 2026-11-30): 300K BUILT, 300K EXPORT REPRODUCED
 - NONEBBK (signed 2026-12-01): 300K BUILT, 300K EXPORT REPRODUCED
+- Scottl4-lab (signed 2026-12-12): 300K BUILT
 
 Signing is on by default when a build qualifies; withdraw any time with `riemann-at-home sign --cancel`, or ask in an issue to be removed.
 
