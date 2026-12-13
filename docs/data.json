@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T04:56:22Z",
+ "generated": "2026-12-13T05:10:59Z",
  "n": 175187,
  "libraries": [
   [
@@ -3045,6 +3045,36 @@
    "first_whole_proof_rank": null
   },
   {
+   "name": "anand180",
+   "who": "anand180",
+   "level": 1,
+   "modules": 0,
+   "whole_proof": false,
+   "build_hours": null,
+   "finished": null,
+   "validated_at": null,
+   "machine": "Apple M4 Max",
+   "computers": 1,
+   "since": "2026-12-13T03:58:18Z",
+   "proofs": {
+    "300k": {
+     "modules": 730,
+     "n": 803,
+     "whole": false,
+     "finished": null,
+     "build_hours": null,
+     "build_seconds": null,
+     "best_seconds": null,
+     "best_machine": null,
+     "computers": 1,
+     "rank": null,
+     "machine": "Apple M4 Max"
+    }
+   },
+   "tier": "partial",
+   "first_whole_proof_rank": null
+  },
+  {
    "name": "bha",
    "who": null,
    "level": 1,
@@ -3069,36 +3099,6 @@
      "computers": 1,
      "rank": null,
      "machine": "11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz"
-    }
-   },
-   "tier": "partial",
-   "first_whole_proof_rank": null
-  },
-  {
-   "name": "anand180",
-   "who": "anand180",
-   "level": 1,
-   "modules": 0,
-   "whole_proof": false,
-   "build_hours": null,
-   "finished": null,
-   "validated_at": null,
-   "machine": "Apple M4 Max",
-   "computers": 1,
-   "since": "2026-12-13T03:58:18Z",
-   "proofs": {
-    "300k": {
-     "modules": 418,
-     "n": 803,
-     "whole": false,
-     "finished": null,
-     "build_hours": null,
-     "build_seconds": null,
-     "best_seconds": null,
-     "best_machine": null,
-     "computers": 1,
-     "rank": null,
-     "machine": "Apple M4 Max"
     }
    },
    "tier": "partial",
@@ -3196,11 +3196,11 @@
   }
  ],
  "latest": {
-  "name": "Carl Aza",
-  "who": null,
-  "modules": 353,
-  "recorded": "2026-12-13T04:54:07Z",
-  "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+  "name": "anand180",
+  "who": "anand180",
+  "modules": 730,
+  "recorded": "2026-12-13T05:10:10Z",
+  "machine": "Apple M4 Max",
   "proof": "300k"
  },
  "running": [
@@ -3237,6 +3237,15 @@
    }
   },
   {
+   "name": "anand180",
+   "who": "anand180",
+   "build_id": "7b95f80c786bd2b8",
+   "machine": "Apple M4 Max",
+   "modules": 730,
+   "recorded": "2026-12-13T05:10:10Z",
+   "proof": "300k"
+  },
+  {
    "name": "bha",
    "who": null,
    "machine": "11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz",
@@ -3245,20 +3254,11 @@
    "proof": "300k"
   },
   {
-   "name": "anand180",
-   "who": "anand180",
-   "build_id": "7b95f80c786bd2b8",
-   "machine": "Apple M4 Max",
-   "modules": 418,
-   "recorded": "2026-12-13T04:49:49Z",
-   "proof": "300k"
-  },
-  {
    "name": "Carl Aza",
    "who": null,
    "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
    "modules": 353,
-   "recorded": "2026-12-13T04:54:07Z",
+   "recorded": "2026-12-13T05:04:21Z",
    "proof": "300k"
   },
   {
@@ -5698,7 +5698,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-13T04:41:41Z",
+  "since": "2026-12-13T04:56:22Z",
   "gaps": []
  }
 }
