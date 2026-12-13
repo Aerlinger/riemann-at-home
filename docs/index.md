@@ -8,14 +8,14 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-13T02:00:22Z
+- Updated: 2026-12-13T02:15:02Z
 
 ## Totals
 
 - Builders: 80
 - Modules built at least once: 175,187 of 175,187 (100.0%)
 - Modules built 3 or more times: 175,187
-- Whole proofs finished (17M): 34
+- Whole proofs finished (17M): 35
 - Whole proofs finished (300K): 66
 
 ## Leaderboard
@@ -50,23 +50,23 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 26. yum-food (github.com/yum-food): 17M: all 175,187 modules in 17.4 h; 300K: all 803 modules in 0.3 h, AMD EPYC 9115 16-Core Processor
 27. DenysPiven (github.com/DenysPiven): 17M: all 175,187 modules in 92.4 h; 300K: all 803 modules in 0.6 h, Apple M4 Pro
 28. alvarezjuan (github.com/alvarezjuan): 17M: all 175,187 modules in 184 h; 300K: all 803 modules in 1.0 h, 13th Gen Intel(R) Core(TM) i9-13900H
+29. tgragnato (github.com/tgragnato): 17M: all 175,187 modules in 476 h; 300K: all 803 modules in 1.0 h, Intel(R) Celeron(R) J6413 @ 1.80GHz
 
 ### 17M proof built
 
-29. jasonhansel (github.com/jasonhansel): 17M: all 175,187 modules in 11.4 h, Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz, export reproduced, signed the joint statement
-30. gebhardtr (github.com/gebhardtr): 17M: all 175,187 modules in 60.4 h, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, export reproduced, signed the joint statement
-31. Andrea Shepard: 17M: all 175,187 modules in 13.9 h, AMD Ryzen Threadripper PRO 3975WX 32-Cores, export reproduced, signed the joint statement
-32. sanzgiri (github.com/sanzgiri): 17M: all 175,187 modules in 41.0 h, Apple M4 Max, export reproduced, signed the joint statement
-33. milhouse1337 (github.com/milhouse1337): 17M: all 175,187 modules in 90.6 h, Apple M3 Ultra, export reproduced, signed the joint statement
-34. Ununhexium: 17M: all 175,187 modules in 57.5 h, AMD Ryzen 7 5700G with Radeon Graphics
+30. jasonhansel (github.com/jasonhansel): 17M: all 175,187 modules in 11.4 h, Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz, export reproduced, signed the joint statement
+31. gebhardtr (github.com/gebhardtr): 17M: all 175,187 modules in 60.4 h, AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, export reproduced, signed the joint statement
+32. Andrea Shepard: 17M: all 175,187 modules in 13.9 h, AMD Ryzen Threadripper PRO 3975WX 32-Cores, export reproduced, signed the joint statement
+33. sanzgiri (github.com/sanzgiri): 17M: all 175,187 modules in 41.0 h, Apple M4 Max, export reproduced, signed the joint statement
+34. milhouse1337 (github.com/milhouse1337): 17M: all 175,187 modules in 90.6 h, Apple M3 Ultra, export reproduced, signed the joint statement
+35. Ununhexium: 17M: all 175,187 modules in 57.5 h, AMD Ryzen 7 5700G with Radeon Graphics
 
 ### 300K proof built
 
-35. VoX (github.com/VoX): 300K: all 803 modules in 0.5 h, AMD Ryzen 7 7800X3D 8-Core Processor
-36. signal-11: 300K: all 803 modules in 0.2 h, AMD Ryzen 9 9950X3D 16-Core Processor
-37. jk563 (github.com/jk563): 300K: all 803 modules in 0.8 h, AMD Ryzen 5 5600X 6-Core Processor
-38. jimjones: 300K: all 803 modules in 0.6 h, Apple M2 Pro
-39. tgragnato (github.com/tgragnato): 300K: all 803 modules in 1.0 h, Intel(R) Celeron(R) J6413 @ 1.80GHz
+36. VoX (github.com/VoX): 300K: all 803 modules in 0.5 h, AMD Ryzen 7 7800X3D 8-Core Processor
+37. signal-11: 300K: all 803 modules in 0.2 h, AMD Ryzen 9 9950X3D 16-Core Processor
+38. jk563 (github.com/jk563): 300K: all 803 modules in 0.8 h, AMD Ryzen 5 5600X 6-Core Processor
+39. jimjones: 300K: all 803 modules in 0.6 h, Apple M2 Pro
 40. ptescher (github.com/ptescher): 300K: all 803 modules in 6.0 h, Apple M4
 41. janfrode (github.com/janfrode): 300K: all 803 modules in 1.2 h, Apple M5 Max
 42. RealMonk (github.com/RealMonk): 300K: all 803 modules in 0.3 h, AMD Ryzen 9 9950X3D 16-Core Processor
@@ -103,7 +103,6 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 
 ### Building now
 
-- tgragnato (github.com/tgragnato): 175,186 of 175,187 17M modules (100.0%), Intel(R) Celeron(R) J6413 @ 1.80GHz
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
 - Carl Aza: 346 of 803 300K modules (43.1%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
 - jimjones: 65,028 of 175,187 17M modules (37.1%), Apple M2 Pro
@@ -186,7 +185,7 @@ Signatures so far: 71, in the order they first finished.
 - jk563 (first finished 2026-11-26, added from their build record): 300K BUILT
 - milhouse1337 (signed 2026-11-27): 17M BUILT, EXPORT REPRODUCED
 - jimjones (first finished 2026-11-26, added from their build record): 300K BUILT
-- tgragnato (first finished 2026-11-26, added from their build record): 300K BUILT
+- tgragnato (first finished 2026-11-26, added from their build record): 17M BUILT, 300K BUILT
 - ptescher (first finished 2026-11-26, added from their build record): 300K BUILT
 - janfrode (first finished 2026-11-26, added from their build record): 300K BUILT
 - RealMonk (first finished 2026-11-26, added from their build record): 300K BUILT
