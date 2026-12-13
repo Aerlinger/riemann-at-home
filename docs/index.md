@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-13T12:16:08Z
+- Updated: 2026-12-13T12:30:58Z
 
 ## Totals
 
@@ -50,7 +50,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 26. yum-food (github.com/yum-food): 17M: all 175,187 modules in 17.4 h; 300K: all 803 modules in 0.3 h, AMD EPYC 9115 16-Core Processor
 27. DenysPiven (github.com/DenysPiven): 17M: all 175,187 modules in 92.4 h; 300K: all 803 modules in 0.6 h, Apple M4 Pro
 28. alvarezjuan (github.com/alvarezjuan): 17M: all 175,187 modules in 184 h; 300K: all 803 modules in 1.0 h, 13th Gen Intel(R) Core(TM) i9-13900H
-29. tgragnato (github.com/tgragnato): 17M: all 175,187 modules in 476 h; 300K: all 803 modules in 1.0 h, Intel(R) Celeron(R) J6413 @ 1.80GHz
+29. tgragnato (github.com/tgragnato): 17M: all 175,187 modules in 476 h; 300K: all 803 modules in 1.0 h, Intel(R) Celeron(R) J6413 @ 1.80GHz, exporting now
 
 ### 17M proof built
 
