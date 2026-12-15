@@ -500,12 +500,17 @@ STATEMENT = ("Riemann@home: a joint statement from independent builders. We, the
     "(propext, Classical.choice, Quot.sound). Each signature carries badges for exactly what that signatory did: "
     "17M BUILT: compiled all 175,187 modules of Levent Alpöge's proof (released November 20, 2026; archive sha256 "
     "9631b4f0…c7fc, Lean 4.33.1). 300K BUILT: compiled all 803 modules of the 300K-line proof of the Riemann "
-    "Hypothesis and Dirichlet GRH (lsernau/grh-lean at 72fead10…7207, Lean 4.35.0). EXPORT REPRODUCED: exported the "
+    "Hypothesis and Dirichlet GRH (lsernau/grh-lean at 72fead10…7207, Lean 4.35.0). ERH BUILT: compiled all 1,081 "
+    "modules of OpenAI's ERH proof (openai/math at 0a7d702b…88c1, Lean 4.34.1). EXPORT REPRODUCED: exported the "
     "compiled 17M proof and reproduced the same raw export file as other independent builders (sha256 5ea74b91…244e). "
     "RE-CHECKED: re-checked that export with an independent checker written separately from Lean's own kernel, named "
-    "on the badge. We do not certify the mathematics. That the theorems state the Riemann Hypothesis (and Dirichlet "
-    "GRH) as intended was checked by the Lean and Mathlib communities. Each name is tied to that builder's GitHub "
-    "account and published build record. We join the Lean and Mathlib communities in congratulating Levent Alpöge.")
+    "on the badge. 300K EXPORT REPRODUCED: exported the compiled 300K proof and reproduced the reference export "
+    "(sha256 baf221c8…6fc1). ERH EXPORT REPRODUCED: exported the compiled ERH proof and reproduced Andrew "
+    "Sutherland's reference export (sha256 496f3f5c…46ea). We do not certify the mathematics. That the theorems state "
+    "the Riemann Hypothesis (and Dirichlet GRH) as intended was checked by the Lean and Mathlib communities. For ERH, "
+    "our checks cover OpenAI's challenge statements; whether those statements say what the papers claim is a separate "
+    "question. Each name is tied to that builder's GitHub account and published build record. We join the Lean and "
+    "Mathlib communities in congratulating Levent Alpöge.")
 EXPORT_CHUNK = b'{"marker":"EXPORT-BYTES-MUST-NOT-HIT-DISK"}\n'
 
 
@@ -3111,4 +3116,64 @@ class ERHProof(unittest.TestCase):
             self.assertEqual(rah.proof_of_folder(folder), pk)
             self.assertEqual(rah.toolchain_of(folder), rah.PROOFS[pk]["toolchain"])
             self.assertEqual(rah.mathlib_rev_of(folder), rah.PROOFS[pk]["mathlib_rev"])
+
+    def test_statement_text_includes_erh_and_disclaimer(self):
+        t = rah.statement_text("erh")
+        self.assertEqual(t, rah.statement_text())
+        for piece in (
+            "ERH BUILT: compiled all 1,081 modules of OpenAI's ERH proof (openai/math at 0a7d702b…88c1, Lean 4.34.1).",
+            "300K EXPORT REPRODUCED: exported the compiled 300K proof and reproduced the reference export (sha256 baf221c8…6fc1).",
+            "ERH EXPORT REPRODUCED: exported the compiled ERH proof and reproduced Andrew Sutherland's reference export (sha256 496f3f5c…46ea).",
+            "For ERH, our checks cover OpenAI's challenge statements; whether those statements say what the papers claim is a separate question.",
+        ):
+            self.assertIn(piece, t)
+        self.assertNotIn("\u2014", t)
+
+    def test_compiling_now_erh_without_src(self):
+        erh_dir = Path("/Users/Shared/riemann-at-home/erh")
+        p17_dir = Path("/Users/Shared/riemann-at-home/lean")
+        fake_ps = "\n".join([
+            f"  02:05 /Users/x/.elan/toolchains/v4.34.1/bin/lean --setup {erh_dir}/.lake/build/ir/OAI/Main.setup.json "
+            f"{erh_dir}/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean -o {erh_dir}/.lake/build/lib/lean/OAI/Main.olean",
+            f"  00:10 /Users/x/.elan/toolchains/v4.34.1/bin/lean {erh_dir}/.lake/packages/mathlib/Mathlib/Data/Nat.lean",
+            f"  01:05 /Users/x/.elan/toolchains/v4.33.1/bin/lean {p17_dir}/src/Foo/Bar.lean -o {p17_dir}/.lake/build/lib/lean/Foo/Bar.olean",
+        ]) + "\n"
+        c_erh = rah.Ctx(self.ns(proof="erh", folder=str(erh_dir)))
+        c_17m = rah.Ctx(self.ns(proof="17m", folder=str(p17_dir)))
+        fake_res = types.SimpleNamespace(stdout=fake_ps)
+        with unittest.mock.patch.object(rah.subprocess, "run", return_value=fake_res):
+            self.assertEqual(rah.compiling_now(c_erh), [("OAI.NumberTheory.ExtendedRiemannHypothesis.Main", 125)])
+            self.assertEqual(rah.compiling_now(c_17m), [("Foo.Bar", 65)])
+
+    def test_setup_export_check_uses_proof_exporter_and_toolchain(self):
+        import threading
+        ctx = rah.Ctx(self.ns(proof="erh", folder=str(self.tmp / "erh")))
+        ctx.home.mkdir(parents=True, exist_ok=True)
+        ctx.logs.mkdir(parents=True, exist_ok=True)
+        # Cached OK for ERH's own exporter/toolchain must be respected without re-running export_check
+        (ctx.home / "export-check.json").write_text(json.dumps({
+            "ok": True, "exporter": "lean4export-v4.34.0-lean-v4.34.1"
+        }))
+        called = []
+        done = threading.Event()
+        def fake_check(c):
+            called.append(c.proof)
+            done.set()
+            return {"ok": True}
+        with unittest.mock.patch.object(rah, "EXPORT_CHECK_AFTER", 0), \
+                unittest.mock.patch.object(rah, "export_check", fake_check), \
+                contextlib.redirect_stdout(io.StringIO()):
+            rah.setup_export_check(ctx, threading.Event())
+            time.sleep(0.05)
+        self.assertEqual(called, [], "already-ok ERH export check should not re-run")
+        # Cached OK for 17M's exporter/toolchain must NOT satisfy ERH
+        (ctx.home / "export-check.json").write_text(json.dumps({
+            "ok": True, "exporter": "lean4export-v4.33.0-lean-v4.33.1"
+        }))
+        with unittest.mock.patch.object(rah, "EXPORT_CHECK_AFTER", 0), \
+                unittest.mock.patch.object(rah, "export_check", fake_check), \
+                contextlib.redirect_stdout(io.StringIO()):
+            rah.setup_export_check(ctx, threading.Event())
+            self.assertTrue(done.wait(2.0), "stale 17M export check must re-run for ERH")
+        self.assertEqual(called, ["erh"])
 

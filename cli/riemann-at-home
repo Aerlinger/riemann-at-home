@@ -3625,7 +3625,7 @@ def setup_export_check(ctx: Ctx, stop: "threading.Event"):
         if stop.wait(EXPORT_CHECK_AFTER):
             return
         last = export_check_state(ctx)
-        want = f"lean4export-{EXPORTER_TAG}-lean-{TOOLCHAIN.rsplit(':', 1)[-1]}"
+        want = f"lean4export-{ctx.p['exporter_tag']}-lean-{ctx.p['toolchain'].rsplit(':', 1)[-1]}"
         if last.get("ok") and last.get("exporter") == want:
             return
         r = export_check(ctx)
@@ -4195,15 +4195,26 @@ def compiled_sizes(lib: Path) -> dict:
 def compiling_now(ctx: Ctx) -> list:
     """(module, seconds so far) for each lean process compiling a file of this folder right now."""
     ps = subprocess.run(["ps", "-axo", "etime=,command="], capture_output=True, text=True).stdout
-    src = f"{ctx.folder}/src/"
+    src = f"{ctx.folder}/" if ctx.p.get("module_roots") else f"{ctx.folder}/src/"
     out = []
     for line in ps.splitlines():
         et, _, cmd = line.strip().partition(" ")
         if "/lean " not in cmd or src not in cmd:
             continue
-        i = cmd.index(src) + len(src)
-        j = cmd.find(".lean", i)
-        if j < 0:
+        pos, mod = 0, None
+        while True:
+            k = cmd.find(src, pos)
+            if k < 0:
+                break
+            start = k + len(src)
+            j = cmd.find(".lean", start)
+            if j > start and " " not in cmd[start:j] and (j + 5 == len(cmd) or cmd[j + 5] == " "):
+                rel = cmd[start:j]
+                if not rel.startswith(".lake/"):
+                    mod = rel.replace("/", ".")
+                    break
+            pos = start
+        if not mod:
             continue
         d, _, hms = et.rpartition("-")
         try:
@@ -4211,7 +4222,7 @@ def compiling_now(ctx: Ctx) -> list:
             secs = (int(d) * 86400 if d else 0) + sum(v * 60 ** k for k, v in enumerate(reversed(parts)))
         except ValueError:
             secs = 0
-        out.append((cmd[i:j].replace("/", "."), secs))
+        out.append((mod, secs))
     return out
 
 
