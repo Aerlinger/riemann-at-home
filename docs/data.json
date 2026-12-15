@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T22:04:07Z",
+ "generated": "2026-12-15T22:18:53Z",
  "n": 175187,
  "libraries": [
   [
@@ -1520,11 +1520,11 @@
    },
    "tier": "17m+300k",
    "export": {
-    "bytes": 15822864384,
+    "bytes": 15846113280,
     "total": 61570595788,
-    "seconds": 208461,
+    "seconds": 209061,
     "done": false,
-    "left_seconds": 578121,
+    "left_seconds": 578713,
     "peak_memory_gb": 19.4
    },
    "first_whole_proof_rank": 35
@@ -3217,7 +3217,7 @@
   "name": "tgragnato",
   "who": "tgragnato",
   "modules": 175187,
-  "recorded": "2026-12-15T22:02:24Z",
+  "recorded": "2026-12-15T22:12:25Z",
   "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz"
  },
  "running": [
@@ -3259,13 +3259,13 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175187,
-   "recorded": "2026-12-15T22:02:24Z",
+   "recorded": "2026-12-15T22:12:25Z",
    "export": {
-    "bytes": 15822864384,
+    "bytes": 15846113280,
     "total": 61570595788,
-    "seconds": 208461,
+    "seconds": 209061,
     "done": false,
-    "left_seconds": 578121,
+    "left_seconds": 578713,
     "peak_memory_gb": 19.4
    }
   },
@@ -5749,7 +5749,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-15T21:49:33Z",
+  "since": "2026-12-15T22:04:07Z",
   "gaps": []
  }
 }
