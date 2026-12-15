@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-15T02:12:46Z
+- Updated: 2026-12-15T02:27:22Z
 
 ## Totals
 
@@ -161,8 +161,10 @@ Each signature carries badges for exactly what that signatory did:
 - **EXPORT REPRODUCED** exported the compiled 17M proof and reproduced the same raw export file as other independent builders (sha256 `5ea74b91…244e`).
 
 - **RE-CHECKED** re-checked that export with an independent checker written separately from Lean's own kernel, named on the badge.
-        **300K EXPORT REPRODUCED** exported the compiled 300K proof and reproduced the reference export (sha256 ).
-        **ERH EXPORT REPRODUCED** exported the compiled ERH proof and reproduced Andrew Sutherland's reference export (sha256 496f3f5c…46ea).
+
+- **300K EXPORT REPRODUCED** exported the compiled 300K proof and reproduced the reference export (sha256 `baf221c8…6fc1`).
+
+- **ERH EXPORT REPRODUCED** exported the compiled ERH proof and reproduced Andrew Sutherland's reference export (sha256 `496f3f5c…46ea`).
 
 We do not certify the mathematics. That the theorems state the Riemann Hypothesis (and Dirichlet GRH) as intended was checked by the Lean and Mathlib communities. For ERH, our checks cover OpenAI's challenge statements; whether those statements say what the papers claim is a separate question. Each name is tied to that builder's GitHub account and published build record.
 
