@@ -878,14 +878,14 @@ def _statement_md(index_html: str, start: str, end: str) -> str:
     j = index_html.find(end, i)
     if i >= 0 and j > i:
         t = index_html[i:j]
-        t = re.sub(r"<code>(.*?)</code>", r"`\1`", t)
+        t = re.sub(r"<code[^>]*>(.*?)</code>", r"`\1`", t)
         t = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', r"[\2](\1)", t)
         t = re.sub(r"<h4>(.*?)</h4>", r"", t)
         t = re.sub(r'<span class="lvl[^"]*">(.*?)</span>\s*', r"**\1** ", t)          # the badges, in words
         t = re.sub(r'<ul class="badgekey">(.*?)</ul>',
-                   lambda mm: re.sub(r"<li>(.*?)</li>", r"\n- \1", mm[1], flags=re.S), t, flags=re.S)
+                   lambda mm: re.sub(r"<li[^>]*>(.*?)</li>", r"\n- \1", mm[1], flags=re.S), t, flags=re.S)
         n = iter(range(1, 50))
-        t = re.sub(r"<li>(.*?)</li>", lambda mm: f"\n{next(n)}. {mm[1]}", t, flags=re.S)
+        t = re.sub(r"<li[^>]*>(.*?)</li>", lambda mm: f"\n{next(n)}. {mm[1]}", t, flags=re.S)
         t = re.sub(r"<p>(.*?)</p>", r"\n\n\1\n\n", t, flags=re.S)
         t = re.sub(r"<[^>]+>", "", t)
         stmt = re.sub(r"\n[ \t]*\n[\s]*", "\n\n", _html.unescape(t)).strip()

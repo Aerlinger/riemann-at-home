@@ -275,11 +275,17 @@ try:
         check(d["proofs"]["erh"]["n"] == NERH and d["proofs"]["erh"]["whole_proofs"] == 6,
               f"data.json proofs.erh: {d['proofs'].get('erh')}")
 
-        # index.md renders all tiers cleanly with honest disclaimer
+        # index.md renders all tiers cleanly with honest disclaimer and clean badge-key bullets
         md = rb.homepage_markdown(d, (ROOT / "docs/index.html").read_text())
         check("### All three proofs built" in md and "### Both proofs built" in md and "### ERH proof built" in md,
               "index.md lists All three, Both, and ERH tiers")
         check("challenge statements" in md.lower(), "index.md carries the honest ERH disclaimer")
+        md_lines = md.splitlines()
+        check(any(ln.startswith("- **300K EXPORT REPRODUCED**") and "`baf221c8\u20266fc1`" in ln for ln in md_lines),
+              "index.md renders 300K EXPORT REPRODUCED as a '- **...' bullet with backticked hash")
+        check(any(ln.startswith("- **ERH EXPORT REPRODUCED**") and "`496f3f5c\u202646ea`" in ln for ln in md_lines),
+              "index.md renders ERH EXPORT REPRODUCED as a '- **...' bullet with backticked hash")
+        check("(sha256 )" not in md, "index.md has no empty '(sha256 )'")
 
         # Re-submit keeps finish time, hours, rank, and ledger key whole_erh
         ledger = {}
