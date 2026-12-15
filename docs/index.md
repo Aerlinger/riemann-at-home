@@ -2,13 +2,13 @@
 
 Every independent build of the AI proof of the Riemann Hypothesis.
 
-Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules. A second, much shorter proof (300K: the readable edition of grh-lean, about 300,000 lines) is built the same way. Volunteers build them on their own computers with the official tools, and each computer reports its progress through a public GitHub pull request. A bot checks every report and publishes this page.
+Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules. A second, much shorter proof (300K: the readable edition of grh-lean, about 300,000 lines) and a third entry proof (ERH: OpenAI's Lean 4.34.1 formalization of the Extended Riemann Hypothesis in openai/math, 1,081 modules; checks cover OpenAI's challenge statements, not whether they say what the papers claim) are built the same way. Volunteers build them on their own computers with the official tools, and each computer reports its progress through a public GitHub pull request. A bot checks every report and publishes this page.
 
 - Live page: https://riemann-at-home.github.io/riemann-at-home/
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-15T00:00:29Z
+- Updated: 2026-12-15T00:15:09Z
 
 ## Totals
 
@@ -17,6 +17,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Modules built 3 or more times: 175,187
 - Whole proofs finished (17M): 35
 - Whole proofs finished (300K): 67
+- Whole proofs finished (ERH): 0
 
 ## Leaderboard
 
@@ -139,7 +140,7 @@ I'd like to help build the Lean proof of the Riemann Hypothesis through Riemann@
 Please clone https://github.com/riemann-at-home/riemann-at-home, read its README, and walk me through the volunteer steps:
 "riemann-at-home setup", then "riemann-at-home build".
 Once the build is running, start my local dashboard with "riemann-at-home page" and open http://localhost:8642 in my browser.
-The 300K proof exports itself when its build finishes (about 5 minutes); leave that on. If I build the 17M proof and it finishes, help me run "riemann-at-home export".
+The ERH and 300K proofs export themselves when their builds finish (about 1 to 5 minutes); leave that on. If I build the 17M proof and it finishes, help me run "riemann-at-home export".
 Ask me before installing anything. During setup, show me the tool's notice about what it posts to GitHub and ask me once; if I agree, it posts my progress on its own from then on, so don't ask me again for each update. Setup also shows the joint statement: signing is on by default when my build qualifies, so tell me I can say no then, or withdraw any time with "riemann-at-home sign --cancel".
 ```
 
@@ -155,12 +156,15 @@ Each signature carries badges for exactly what that signatory did:
 
 - **300K BUILT** compiled all 803 modules of the 300K-line proof of the Riemann Hypothesis and Dirichlet GRH (lsernau/grh-lean at `72fead10…7207`, Lean 4.35.0).
 
+- **ERH BUILT** compiled all 1,081 modules of OpenAI's ERH proof (openai/math at `0a7d702b…88c1`, Lean 4.34.1).
+
 - **EXPORT REPRODUCED** exported the compiled 17M proof and reproduced the same raw export file as other independent builders (sha256 `5ea74b91…244e`).
 
 - **RE-CHECKED** re-checked that export with an independent checker written separately from Lean's own kernel, named on the badge.
         **300K EXPORT REPRODUCED** exported the compiled 300K proof and reproduced the reference export (sha256 ).
+        **ERH EXPORT REPRODUCED** exported the compiled ERH proof and reproduced Andrew Sutherland's reference export (sha256 496f3f5c…46ea).
 
-We do not certify the mathematics. That the theorems state the Riemann Hypothesis (and Dirichlet GRH) as intended was checked by the Lean and Mathlib communities. Each name is tied to that builder's GitHub account and published build record.
+We do not certify the mathematics. That the theorems state the Riemann Hypothesis (and Dirichlet GRH) as intended was checked by the Lean and Mathlib communities. For ERH, our checks cover OpenAI's challenge statements; whether those statements say what the papers claim is a separate question. Each name is tied to that builder's GitHub account and published build record.
 
 We join the Lean and Mathlib communities in congratulating Levent Alpöge.
 

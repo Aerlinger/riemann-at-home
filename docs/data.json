@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T00:00:29Z",
+ "generated": "2026-12-15T00:15:09Z",
  "n": 175187,
  "libraries": [
   [
@@ -74,6 +74,16 @@
     "source_commit": "72fead102f663d5c7a407964a13dc0cf9d977207"
    },
    "whole_proofs": 67
+  },
+  "erh": {
+   "label": "ERH",
+   "title": "OpenAI's ERH proof (openai/math, lean/)",
+   "n": 1081,
+   "toolchain": "leanprover/lean4:v4.34.1",
+   "source": {
+    "source_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1"
+   },
+   "whole_proofs": 0
   }
  },
  "leaderboard": [
@@ -1512,7 +1522,7 @@
    "export": {
     "bytes": 11427557376,
     "total": 61570595788,
-    "seconds": 128563,
+    "seconds": 129761,
     "done": false,
     "left_seconds": null,
     "peak_memory_gb": 19.4
@@ -3204,12 +3214,11 @@
   }
  ],
  "latest": {
-  "name": "Carl Aza",
-  "who": null,
-  "modules": 398,
-  "recorded": "2026-12-14T23:54:47Z",
-  "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
-  "proof": "300k"
+  "name": "tgragnato",
+  "who": "tgragnato",
+  "modules": 175187,
+  "recorded": "2026-12-15T00:11:20Z",
+  "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz"
  },
  "running": [
   {
@@ -3250,11 +3259,11 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175187,
-   "recorded": "2026-12-14T23:51:20Z",
+   "recorded": "2026-12-15T00:11:20Z",
    "export": {
     "bytes": 11427557376,
     "total": 61570595788,
-    "seconds": 128563,
+    "seconds": 129761,
     "done": false,
     "left_seconds": null,
     "peak_memory_gb": 19.4
@@ -3273,7 +3282,7 @@
    "who": null,
    "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
    "modules": 398,
-   "recorded": "2026-12-14T23:54:47Z",
+   "recorded": "2026-12-15T00:05:06Z",
    "proof": "300k"
   },
   {
@@ -4988,6 +4997,12 @@
    ]
   }
  },
+ "export_erh": {
+  "reference": "496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea",
+  "agree_needed": 3,
+  "builders": 0,
+  "hashes": {}
+ },
  "crashes": [
   {
    "module": "unknown",
@@ -5734,7 +5749,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-14T23:45:50Z",
+  "since": "2026-12-15T00:00:29Z",
   "gaps": []
  }
 }
