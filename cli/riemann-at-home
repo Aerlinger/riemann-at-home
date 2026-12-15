@@ -22,10 +22,11 @@ import secrets, unicodedata, shutil, signal, socket, subprocess, sys, tarfile, t
 from datetime import datetime, timezone
 from pathlib import Path
 
-VERSION = "1.4.1"
+VERSION = "1.5.0"
 TOOL = f"riemann-at-home {VERSION}"
 # a saved record from an older 1.x tool can still be submitted (ops #64, 2026-11-28); the bot knows the same list
-KNOWN_TOOLS = ("riemann-at-home 1.0.0", "riemann-at-home 1.1.0", TOOL)
+KNOWN_TOOLS = ("riemann-at-home 1.0.0", "riemann-at-home 1.1.0", "riemann-at-home 1.2.0",
+               "riemann-at-home 1.3.0", "riemann-at-home 1.4.0", "riemann-at-home 1.4.1", TOOL)
 FORMAT = "rah/build/1"
 ARCHIVE_SHA256 = "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc"
 ARCHIVE_BYTES = 239275554
@@ -74,6 +75,20 @@ EXPORTER_300K_TAG = "v4.35.0"
 EXPORTER_300K_COMMIT = "5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe"   # what the tag points to (2026-11-27)
 EXPORT_TARGETS_300K = EXPORT_TARGETS
 EXPORT_300K_AGREE = 3                                 # independent builders with one hash before it is pinned
+# OpenAI's ERH proof export (verified 2026-12-14 against https://math.mit.edu/~drew/erh/): 35 targets, lean4export v4.34.0
+EXPORTER_ERH_TAG = "v4.34.0"
+EXPORTER_ERH_COMMIT = "076e8e57707e813375e8f9da8bf989799ace9680"
+EXPORT_TARGETS_ERH = (
+    "Quot Quot.mk Quot.lift Quot.ind "
+    "OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis "
+    "OAI.NumberTheory.GRH.generalized_riemann_hypothesis "
+    "OAI.NumberTheory.ERH.extended_riemann_hypothesis "
+    "propext Quot.sound Classical.choice "
+    "Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble "
+    "Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight "
+    "String.ofList Char.ofNat List eagerReduce Nat String String.mk Char "
+    "optParam autoParam semiOutParam outParam"
+).split()
 # First reproduced with this tool 2026-11-23 (5950X, 125 GiB, 2 h 57 m), so a different hash now points at this computer.
 UNVERIFIED = ("other builders have reproduced the reference with this tool, so a different hash means something differs "
               "on this computer: run `riemann-at-home export --check` and `riemann-at-home update`")
@@ -117,6 +132,14 @@ AUDIT_LEAN = """import Main
 #print axioms LFunction_eq_zero_re
 #print axioms LFunction_eq_zero_re_of_isPrimitive
 """
+AUDIT_LEAN_ERH = """import OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures
+
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis
+#print axioms OAI.NumberTheory.GRH.generalized_riemann_hypothesis
+#print axioms OAI.NumberTheory.ERH.extended_riemann_hypothesis
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction
+#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction
+"""
 IS_MAC = platform.system() == "Darwin"
 
 # ---------------------------------------------------------------- the proofs (CONTRACT "Several proofs")
@@ -127,6 +150,8 @@ IS_MAC = platform.system() == "Darwin"
 # person's, shared by every proof (SHARED_KEYS), and so is the tool's clone of the repo (repo/).
 GRH_COMMIT = "72fead102f663d5c7a407964a13dc0cf9d977207"     # github.com/lsernau/grh-lean main, 2026-11-25
 GRH_TREE = "2e133df63d7f4da6b3059c4195324f8e9187ba73"       # its grh/ folder (git tree), checked after checkout
+ERH_COMMIT = "0a7d702ba75db81ba09de7600adeefcd637588c1"     # github.com/openai/math pinned commit (Apache-2.0)
+ERH_TREE = "3c4f656aec8dc5163e2d477d5c5267c50b92ab56"       # its lean/ folder (git tree), checked after checkout
 PROOFS = {
     "17m": {"key": "17m", "label": "17M", "name": "the original proof", "n": N_MODULES,
             "toolchain": TOOLCHAIN, "mathlib_rev": MATHLIB_REV, "folders": FIXED_FOLDERS,
@@ -154,13 +179,36 @@ PROOFS = {
              "exporter_tag": EXPORTER_300K_TAG, "exporter_commit": EXPORTER_300K_COMMIT,
              "export_targets": EXPORT_TARGETS_300K,
              "export_sha256": "baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1", "export_bytes": 4_485_867_644},
+    # OpenAI's ERH proof (https://github.com/openai/math, Apache-2.0), lean/ subtree at the pinned commit.
+    # Checks cover OpenAI's challenge statements; whether those say what the papers claim is a separate question.
+    "erh": {"key": "erh", "label": "ERH", "name": "OpenAI's ERH proof", "n": 1081,
+            "toolchain": "leanprover/lean4:v4.34.1", "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+            "folders": {"Darwin": "/Users/Shared/riemann-at-home/erh", "Linux": "/opt/riemann-at-home/erh"},
+            "source_field": "source_commit", "source": ERH_COMMIT,
+            "repo": "https://github.com/openai/math", "subdir": "lean", "tree": ERH_TREE, "sparse": True,
+            "module_roots": ["OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+                             "OAI.NumberTheory.ExtendedRiemannHypothesis.Main"],
+            "modules_sha256": "fbf0f7ca239ae389c2bd8be1782b328f7299c6dd21be9b0aa4e4b4314c9df725",
+            "target": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+            "audit_lean": AUDIT_LEAN_ERH,
+            "theorems": ["OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis",
+                         "OAI.NumberTheory.GRH.generalized_riemann_hypothesis",
+                         "OAI.NumberTheory.ERH.extended_riemann_hypothesis",
+                         "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction",
+                         "OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction"],
+            "state": "erh", "levels": False, "whole_gb": 18, "takes": "15 min to 2 h on most computers",
+            "exporter_tag": EXPORTER_ERH_TAG, "exporter_commit": EXPORTER_ERH_COMMIT,
+            "export_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+            "export_targets": EXPORT_TARGETS_ERH,
+            "export_sha256": "496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea",
+            "export_bytes": 1_409_299_652},
 }
 DEFAULT_PROOF = "17m"                 # what a record, a folder or a command means when it does not say
 SHARED_KEYS = ("consent", "display", "submit", "proofs", "repo",    # the person's choices, not one build's
                "sign_opt_out", "sign_when_done",                  # one joint statement for every proof
-               "export_300k_auto")                                # the 300K export after a whole build (default on)
-LEVELS_ONLY_17M = ("recheck is for the 17M proof only: the 300K proof has no reference export yet to re-check. "
-                   "Its optional export is `riemann-at-home export --proof 300k`.")
+               "export_300k_auto")                                # auto-export after a non-level whole build (default on)
+LEVELS_ONLY_17M = ("recheck is for the 17M proof only: only 17M has Level 3 independent re-checking. "
+                   "For 300K or ERH, run `riemann-at-home export --proof 300k` or `--proof erh`.")
 
 
 def proof_of_folder(folder: Path):
@@ -364,8 +412,69 @@ def compiled_modules(lib: Path) -> set:
     return out
 
 
+_IMPORT_RE = re.compile(r"^\s*(?:public\s+|private\s+|meta\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)")
+
+
+def _lean_imports(path: Path) -> list:
+    """Module names imported by one Lean source file, ignoring -- and nested /- -/ comments."""
+    out, in_block = [], 0
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        buf, i, n = [], 0, len(line)
+        while i < n:
+            if in_block > 0:
+                if line[i:i + 2] == "/-":
+                    in_block += 1; i += 2
+                elif line[i:i + 2] == "-/":
+                    in_block -= 1; i += 2
+                else:
+                    i += 1
+            else:
+                if line[i:i + 2] == "/-":
+                    in_block += 1; i += 2
+                elif line[i:i + 2] == "--":
+                    break
+                else:
+                    buf.append(line[i]); i += 1
+        m = _IMPORT_RE.match("".join(buf))
+        if m:
+            out.append(m.group(1))
+    return out
+
+
+def proof_modules(folder: Path, P: dict = None) -> list:
+    """Sorted byte-wise module list for a proof: for proofs with module_roots (ERH), the local import closure under
+    folder; otherwise all src/**/*.lean."""
+    roots = (P or {}).get("module_roots")
+    if not roots:
+        return all_modules(folder) if (folder / "src").is_dir() else []
+    mod_path = lambda m: folder.joinpath(*m.split(".")).with_suffix(".lean")
+    visited, stack = set(), list(roots)
+    while stack:
+        mod = stack.pop()
+        if mod in visited:
+            continue
+        p = mod_path(mod)
+        if not p.is_file():
+            continue
+        visited.add(mod)
+        for imp in _lean_imports(p):
+            if imp not in visited and mod_path(imp).is_file():
+                stack.append(imp)
+    return sorted(visited, key=lambda m: m.encode())
+
+
 def count_compiled(lib: Path) -> int:
     return len(compiled_modules(lib))
+
+
+def count_compiled_for(ctx: "Ctx") -> int:
+    """Compiled module count for ctx's proof (intersected with its module list when other proofs share the tree)."""
+    if not ctx.lib.exists():
+        return 0
+    if ctx.p.get("module_roots"):
+        mods = set(proof_modules(ctx.folder, ctx.p))
+        return len(compiled_modules(ctx.lib) & mods) if mods else 0
+    return count_compiled(ctx.lib)
 
 
 def encode_bitmap(bits: list) -> str:
@@ -812,20 +921,22 @@ def show_others(ctx, data=None):
         print(text + "\n")
 
 
-# The question setup asks (owner's wording, 2026-11-25). 1 = the default, and what a run without a terminal gets.
+# The question setup asks (updated 2026-12-14 for ERH). 1 = the default, and what a run without a terminal gets.
 SETUP_QUESTION = """Which proof do you want to build?
-Both are Lean proofs of the Riemann Hypothesis using the same three axioms. Both put you on the leaderboard.
+Each is a Lean proof checked with the same three standard axioms. Each puts you on the leaderboard.
 
-  1) The new proof  [300K]  recommended
-     About 300,000 lines. 20 min to 2 h on most computers, 24 GB of memory.
-     The quickest way onto the leaderboard.
-  2) The original proof  [17M]  the big challenge
+  1) OpenAI's ERH proof  [ERH]  easy first proof (recommended)
+     1,081 modules (~200,000 lines, openai/math). About 15 min to 2 h, ~16 GB disk, ~1 min export.
+     Note: checks OpenAI's challenge statements; whether they say what the papers claim is separate.
+  2) The 300K proof  [300K]
+     About 300,000 lines (grh-lean). 20 min to 2 h on most computers, ~25 GB disk.
+  3) The original proof  [17M]  the big challenge
      175,187 modules. Builds took 9 h to 64 h; the export wants about 140 GB of memory.
      Counts most on the leaderboard.
-  3) Both  [17M] [300K]  ranks highest
-     The new proof first, then the original.
+  4) All three  [17M] [300K] [ERH]  ranks highest
+     ERH first, then 300K, then 17M.
 """
-SETUP_ANSWERS = {"1": ["300k"], "2": ["17m"], "3": ["300k", "17m"]}
+SETUP_ANSWERS = {"1": ["erh"], "2": ["300k"], "3": ["17m"], "4": ["erh", "300k", "17m"]}
 
 
 def legacy_17m(ctx) -> bool:
@@ -834,14 +945,15 @@ def legacy_17m(ctx) -> bool:
 
 
 def ask_proof(ctx, data=None) -> list:
-    """Setup's question. In a terminal: 1, 2 or 3 (Enter = 1). Without one (an AI assistant, a script): 1."""
+    """Setup's question. In a terminal: 1, 2, 3 or 4 (Enter = 1). Without one (an AI assistant, a script): 1."""
     ctx._asked = True
     print(SETUP_QUESTION)
     show_others(ctx, data)
     if not sys.stdin.isatty():
-        print("Not asked (no terminal): setting up the new proof (300K). For the original instead: "
-              "riemann-at-home setup --proof 17m; for both: riemann-at-home setup --proof both\n"
-              "(If an AI assistant is running this: tell the person these three choices and let them pick.)\n")
+        print("Not asked (no terminal): setting up OpenAI's ERH proof (ERH). For 300K instead: "
+              "riemann-at-home setup --proof 300k; for 17M: riemann-at-home setup --proof 17m; "
+              "for all three: riemann-at-home setup --proof all\n"
+              "(If an AI assistant is running this: tell the person these four choices and let them pick.)\n")
         return SETUP_ANSWERS["1"]
     while True:
         try:
@@ -850,7 +962,7 @@ def ask_proof(ctx, data=None) -> list:
             ans = "1"
         if ans in SETUP_ANSWERS:
             return SETUP_ANSWERS[ans]
-        print("Please type 1, 2 or 3.")
+        print("Please type 1, 2, 3 or 4.")
 
 
 def setup_choice(ctx, a) -> list:
@@ -858,6 +970,8 @@ def setup_choice(ctx, a) -> list:
     want = getattr(a, "proof", None)
     if want == "both":
         return ["300k", "17m"]
+    if want == "all":
+        return ["erh", "300k", "17m"]
     if want in PROOFS:
         return [want]
     if getattr(a, "archive", None) or getattr(a, "parts_url", PART_URL) != PART_URL:
@@ -866,8 +980,8 @@ def setup_choice(ctx, a) -> list:
     if ch.get("active") in PROOFS:                    # running setup again: the same proofs as last time
         return [ch["active"]] + [x for x in ch.get("next") or [] if x in PROOFS]
     if legacy_17m(ctx):
-        print("This computer is set up for the original proof (17M), so setup carries on with it. To build the new "
-              "proof (300K) too: riemann-at-home setup --proof 300k\n")
+        print("This computer is set up for the original proof (17M), so setup carries on with it. To build another "
+              "proof too: riemann-at-home setup --proof erh (or --proof 300k)\n")
         return [DEFAULT_PROOF]
     return ask_proof(ctx, fetch_board())
 
@@ -896,9 +1010,11 @@ def cmd_setup(ctx: Ctx, a):
     else:
         ctx.set_conf(proofs={"active": order[0], "next": order[1:]})
         nxt = "riemann-at-home build"
-    if getattr(a, "no_export", False):            # opt out of the default 300K export after a whole build
+    if getattr(a, "no_export", False):            # opt out of the default export after a non-level whole build
         ctx.set_conf(export_300k_auto=False)
-        print("the 300K export won't run automatically (you can still run: riemann-at-home export --proof 300k)")
+        first = order[0]
+        print(f"the {PROOFS[first]['label']} export won't run automatically "
+              f"(you can still run: riemann-at-home export --proof {first})")
     if getattr(a, "no_sign", False):              # opt out up front: never signed automatically
         for pk in order:
             set_sign_opt_out(Ctx(a, proof=pk), True)
@@ -952,6 +1068,15 @@ def install_lean(ctx: Ctx, a, cache_target):
     elif a.skip_cache:
         print("[3/3] skipping Mathlib cache (--skip-cache)")
     else:
+        # Raise open-file limit so leantar does not hit macOS's default 256-fd limit on Mathlib cache decompression.
+        try:
+            import resource
+            soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+            want_fd = min(8192, hard) if hard > 0 else 8192
+            if soft < want_fd:
+                resource.setrlimit(resource.RLIMIT_NOFILE, (want_fd, hard))
+        except Exception:
+            pass
         print(f"[3/3] fetching Mathlib's compiled cache ({shown})")
         if run(cmd, cwd=folder, env=lean_env()).returncode != 0:
             raise Fail(f"`{shown}` failed; run setup again to retry")
@@ -998,9 +1123,13 @@ def setup_git(ctx: Ctx, a):
         shutil.rmtree(staging, ignore_errors=True)
         print(f"[1/3] cloning {url} at commit {P['source']}")
         try:
-            if run(["git", "clone", "-q", "--no-checkout", url, staging]).returncode != 0:
+            clone_cmd = ["git", "clone", "-q"] + (["--filter=blob:none"] if P.get("sparse") else []) + ["--no-checkout", url, staging]
+            if run(clone_cmd).returncode != 0:
                 raise Fail(f"git clone {url} failed; run setup again to retry")
             g = lambda *x: subprocess.run(["git", "-C", str(staging), *x], capture_output=True, text=True)
+            if P.get("sparse"):
+                if g("sparse-checkout", "set", "--cone", P["subdir"]).returncode != 0:
+                    raise Fail(f"git sparse-checkout for {P['subdir']} failed")
             if g("-c", "advice.detachedHead=false", "checkout", "-q", "--detach", P["source"]).returncode != 0:
                 raise Fail(f"{url} has no commit {P['source']}")
             head, tree = g("rev-parse", "HEAD").stdout.strip(), g("rev-parse", f"HEAD:{P['subdir']}").stdout.strip()
@@ -1288,7 +1417,7 @@ def maybe_new_build(ctx: Ctx, a):
     until it had every module again, its busy time was added to the old build's, and after `finish` nothing was sent.
     Never on an unfinished build: resuming must not split one run in two. `build --new-build` asks for it on purpose."""
     on_purpose = bool(getattr(a, "new_build", False))
-    mods = all_modules(ctx.folder) if (ctx.folder / "src").is_dir() else []
+    mods = proof_modules(ctx.folder, ctx.p)
     done = len(compiled_modules(ctx.lib) & set(mods)) if mods else 0
     everything = bool(mods) and done >= len(mods)
     finished = finished_build(ctx)
@@ -1310,12 +1439,14 @@ def maybe_new_build(ctx: Ctx, a):
 def cmd_build(ctx: Ctx, a):
     mode = "full" if a.full else "gentle" if a.gentle else stored_mode(ctx)
     ctx.logs.mkdir(parents=True, exist_ok=True)
-    if getattr(a, "auto_export", None) is not None:   # --no-export / --export: the 300K export after a whole build
+    if getattr(a, "auto_export", None) is not None:   # --no-export / --export: auto-export after a non-level whole build
         ctx.set_conf(export_300k_auto=a.auto_export)
-        print("the 300K export will run automatically when the build is whole" if a.auto_export else
-              "the 300K export won't run automatically (you can still run: riemann-at-home export --proof 300k)")
+        lab = ctx.p["label"] if not ctx.p["levels"] else "300K"
+        pk = ctx.proof if not ctx.p["levels"] else "300k"
+        print(f"the {lab} export will run automatically when the build is whole" if a.auto_export else
+              f"the {lab} export won't run automatically (you can still run: riemann-at-home export --proof {pk})")
         if not a.auto_export and export_300k_pending(ctx):
-            print(EXPORT_300K_NUDGE)
+            print(export_nudge_for(ctx))
     if getattr(a, "submit", False):           # auto-submit on; a running build picks it up on its next cycle
         need_consent(ctx)
         check_gh(True)
@@ -1845,7 +1976,7 @@ def cmd_run(ctx: Ctx, a):
     def sampler():                            # first sample now: the baseline for this session's speed
         while True:
             with open(ctx.samples, "a") as f:
-                f.write(f"{iso(time.time())} modules={count_compiled(ctx.lib)}\n")
+                f.write(f"{iso(time.time())} modules={count_compiled_for(ctx)}\n")
             if stopping.wait(SAMPLE_SECONDS):
                 return
     threading.Thread(target=sampler, daemon=True).start()
@@ -1934,7 +2065,7 @@ def axiom_check(ctx: Ctx) -> int:
     else:
         audit = ctx.home / "audit"
         audit.mkdir(parents=True, exist_ok=True)
-        (audit / "Audit.lean").write_text(AUDIT_LEAN)
+        (audit / "Audit.lean").write_text(ctx.p.get("audit_lean") or AUDIT_LEAN)
         cmd = [lake, "--no-ansi", "env", "lean", f"--root={audit}", str(audit / "Audit.lean")]
     with open(ctx.logs / "axioms.log", "wb") as f:
         return subprocess.run(cmd, cwd=ctx.folder, stdout=f, stderr=subprocess.STDOUT, env=lean_env()).returncode
@@ -1946,18 +2077,30 @@ EXPORT_300K_NUDGE = ("Your 300K build can be exported too (about 5 minutes), " +
                      ": riemann-at-home export --proof 300k")
 
 
+def export_nudge_for(ctx: Ctx) -> str:
+    """One-line encouragement for a non-level proof whose build is whole without an export yet."""
+    lab, pk = ctx.p["label"], ctx.proof
+    mins = "about 1 to 2 minutes" if pk == "erh" else "about 5 minutes"
+    if ctx.p.get("export_sha256"):
+        return (f"Your {lab} build can be exported too ({mins}), which earns the {lab} EXPORT REPRODUCED "
+                f"badge on the joint statement when it matches the reference: riemann-at-home export --proof {pk}")
+    return (f"Your {lab} build can be exported too ({mins}), which earns the {lab} EXPORT REPRODUCED "
+            f"badge on the joint statement once three builders' exports agree: riemann-at-home export --proof {pk}")
+
+
 def export_badge_note(p: dict) -> str:
-    """What the 300K export earns, accurately: the badge exists only once a reference is pinned."""
-    return ("A matching export earns the 300K EXPORT REPRODUCED badge on the joint statement." if p.get("export_sha256")
-            else "It earns the 300K EXPORT REPRODUCED badge on the joint statement once three builders' exports agree.")
-AUTO_EXPORT_MIN_RAM_GB, AUTO_EXPORT_MIN_FREE_GB = 8, 2   # 4.5 GB streamed and hashed, nothing written; the exporter
+    """What a non-level proof export earns, accurately: the badge exists only once a reference is pinned."""
+    lab = p.get("label", "300K")
+    return (f"A matching export earns the {lab} EXPORT REPRODUCED badge on the joint statement." if p.get("export_sha256")
+            else f"It earns the {lab} EXPORT REPRODUCED badge on the joint statement once three builders' exports agree.")
+AUTO_EXPORT_MIN_RAM_GB, AUTO_EXPORT_MIN_FREE_GB = 8, 2   # streamed and hashed, nothing written; the exporter
                                                           # itself is built once into ~/.riemann-at-home/tools
 
 
 def whole_with_axioms(ctx: Ctx) -> bool:
     """Every module of this proof is compiled and the axiom check printed exactly the three standard axioms."""
     try:
-        mods = all_modules(ctx.folder)
+        mods = proof_modules(ctx.folder, ctx.p)
         if not mods or not ctx.lib.exists():
             return False
         done = compiled_modules(ctx.lib)
@@ -1970,44 +2113,43 @@ def whole_with_axioms(ctx: Ctx) -> bool:
 
 
 def export_300k_pending(ctx: Ctx) -> bool:
-    """A finished build of a proof without levels (300K) that has no export yet."""
+    """A finished build of a proof without levels (300K or ERH) that has no export yet."""
     return (not ctx.p["levels"] and whole_with_axioms(ctx)
             and not (levels_state(ctx).get("export") or {}).get("sha256"))
 
 
 def export_nudge(ctx: Ctx, a=None) -> str:
-    """The one-line encouragement for builders who finished 300K before its export existed, or skipped it."""
+    """The one-line encouragement for builders who finished 300K or ERH before exporting, or skipped it."""
     for pk, p in PROOFS.items():
         if p["levels"]:
             continue
         try:
             c = ctx if ctx.proof == pk else Ctx(argparse.Namespace(folder=None, logs=None), proof=pk)
             if export_300k_pending(c):
-                return EXPORT_300K_NUDGE if c.p.get("export_sha256") else (    # pinned 2026-11-28
-                    "Your 300K build can be exported too (about 5 minutes), which earns the 300K EXPORT REPRODUCED "
-                    "badge on the joint statement once three builders' exports agree: riemann-at-home export --proof 300k")
+                return export_nudge_for(c)
         except Exception:
             continue
     return ""
 
 
 def auto_export(ctx: Ctx, a) -> str:
-    """The default path after a whole 300K build with the three standard axioms (owner, 2026-11-27): run the export
-    (about 5 minutes) and update the record. Runs after the build's own final record, so it can never cost that;
-    never raises. Returns what happened: "done", "failed", "opted out", "skipped: ..." or "" (not applicable)."""
+    """The default path after a whole non-level build (300K or ERH) with the three standard axioms: run the export
+    and update the record. Runs after the build's own final record, so it can never cost that; never raises."""
     if ctx.p["levels"] or not whole_with_axioms(ctx) or (levels_state(ctx).get("export") or {}).get("sha256"):
         return ""
     def note(msg):
         with open(ctx.logs / "build.log", "a") as f:
             f.write(f"\nriemann-at-home: {msg}\n")
+    nudge = export_nudge_for(ctx)
     if ctx.conf().get("export_300k_auto") is False:
-        note(f"export skipped (you opted out). {EXPORT_300K_NUDGE}")
+        note(f"export skipped (you opted out). {nudge}")
         return "opted out"
     ram, free = total_ram_gb(), free_gb(ctx.home)
     if (ram and ram < AUTO_EXPORT_MIN_RAM_GB) or free < AUTO_EXPORT_MIN_FREE_GB:
-        note(f"export not run automatically ({ram:.0f} GB memory, {free:.0f} GB free disk here). {EXPORT_300K_NUDGE}")
+        note(f"export not run automatically ({ram:.0f} GB memory, {free:.0f} GB free disk here). {nudge}")
         return "skipped: resources"
-    note(f"the {ctx.p['label']} proof is whole; exporting it now (about 5 minutes, nothing written to disk; "
+    mins = "about 1 to 2 minutes" if ctx.proof == "erh" else "about 5 minutes"
+    note(f"the {ctx.p['label']} proof is whole; exporting it now ({mins}, nothing written to disk; "
          f"turn this off with riemann-at-home build --no-export --proof {ctx.proof})")
     log_event(ctx, "AUTO_EXPORT_START")
     ea = argparse.Namespace(**{**vars(a), "fast_exit": True, "parallel": False, "low_memory_ok": False,
@@ -2176,7 +2318,7 @@ def cmd_status(ctx: Ctx, a):
 
 
 def status_one(ctx: Ctx, a):
-    done = count_compiled(ctx.lib) if ctx.lib.exists() else 0
+    done = count_compiled_for(ctx)
     n = ctx.p["n"]
     sup = supervisor(ctx)
     ev = events(ctx)
@@ -2250,7 +2392,7 @@ def status_one(ctx: Ctx, a):
                 " (no reference yet: it becomes one once three builders agree)" if ref is None else
                 " (matches the reference)" if ex["sha256"] == ref else " (does not match the reference)"))
         elif whole_with_axioms(ctx):
-            print(f"export    not yet. {EXPORT_300K_NUDGE.replace('--proof 300k', '--proof ' + ctx.proof)}")
+            print(f"export    not yet. {export_nudge_for(ctx)}")
         if levels_state(ctx).get("sign_statement"):
             print("statement joint statement signed (from this build)")
         elif sign_when_done(ctx):
@@ -2287,13 +2429,15 @@ def make_record(ctx: Ctx, a, final: bool = False) -> dict:
         err = source_problem(folder, P)
         if err:
             raise Fail(err)
-    mods = all_modules(folder)
+    mods = proof_modules(folder, P)
     if len(mods) != P["n"] and not a.test_unofficial_folder:
-        raise Fail(f"{folder}/src has {len(mods):,} modules, expected {P['n']:,}: not the official "
+        where = f"{folder}" if P.get("module_roots") else f"{folder}/src"
+        raise Fail(f"{where} has {len(mods):,} modules, expected {P['n']:,}: not the official "
                    + ("archive" if ctx.proof == DEFAULT_PROOF else "source"))
     if P.get("tree") and not a.test_unofficial_folder:
         if hashlib.sha256(("\n".join(mods) + "\n").encode()).hexdigest() != P["modules_sha256"]:
-            raise Fail(f"{folder}/src does not have the {P['label']} proof's module list: not the official source")
+            where = f"{folder}" if P.get("module_roots") else f"{folder}/src"
+            raise Fail(f"{where} does not have the {P['label']} proof's module list: not the official source")
     done = compiled_modules(ctx.lib)
     bits = [m in done for m in mods]
     cache = HashCache(ctx.home / "olean-hashes.json")
@@ -2399,7 +2543,7 @@ def finish_problem(ctx: Ctx):
         ep = {}
     if ep and not ep.get("done") and time.time() - ep.get("updated", 0) < 15 * 60:
         return "an export is running; finishing now would throw its result away. Let it finish first."
-    mods, done = all_modules(ctx.folder), compiled_modules(ctx.lib)
+    mods, done = proof_modules(ctx.folder, ctx.p), compiled_modules(ctx.lib)
     if not mods or any(m not in done for m in mods):
         return None                                   # a partial build: finishing it is a normal choice
     if proof_axioms(ctx, read(ctx.logs / "axioms.log")) is None:
@@ -2875,6 +3019,8 @@ SHARE_TEXT = {
                     "the joint statement. Run a validator too:",
     "signed_300k": "My computer built the whole 300K-line Lean proof of the Riemann Hypothesis and Dirichlet GRH, "
                    "and I signed the joint statement. Run a validator too:",
+    "signed_erh": "My computer built all 1,081 modules of OpenAI's ERH Lean proof, and I signed the joint statement. "
+                  "Run a validator too:",
 }
 
 
@@ -3366,8 +3512,9 @@ def exporter_command(ctx: Ctx, a) -> list:
     exporter built the old way is never reused."""
     P = getattr(ctx, "p", None) or PROOFS[DEFAULT_PROOF]
     tag, commit, tchain, targets = P["exporter_tag"], P["exporter_commit"], P["toolchain"], P["export_targets"]
+    exp_mod = P.get("export_module", "Main")
     if getattr(a, "exporter", None):                         # testing: a stand-in exporter
-        return [a.exporter, "Main", "--", *targets]
+        return [a.exporter, exp_mod, "--", *targets]
     parallel = bool(getattr(a, "parallel", False))
     # export's default is on (matched the reference, issue #24); the parallel exporter has its own version of that fix
     fast = bool(getattr(a, "fast_exit", False)) and not parallel
@@ -3413,7 +3560,7 @@ def exporter_command(ctx: Ctx, a) -> list:
         print(f"building lean4export {tag} with {tc}")
         if run([which("lake") or "lake", "build"], cwd=src, env=lean_env()).returncode != 0 or not exe.exists():
             raise Fail(f"building lean4export failed (in {src})")
-    return [which("lake") or "lake", "env", str(exe), "Main", "--", *targets]
+    return [which("lake") or "lake", "env", str(exe), exp_mod, "--", *targets]
 
 
 EXPORT_CHECK_AFTER = 300        # seconds into a build before the export check runs (some modules are compiled by then)
@@ -3431,7 +3578,8 @@ def export_check(ctx: Ctx, a=None) -> dict:
             return res
         mod = min(done, key=lambda m: ((ctx.lib / (m.replace(".", "/") + ".olean")).stat().st_size, m))
         full = exporter_command(ctx, a or argparse.Namespace(exporter=None))
-        cmd = full[:full.index("Main")] + [mod]         # just one module, all of it
+        exp_mod = ctx.p.get("export_module", "Main")
+        cmd = full[:full.index(exp_mod)] + [mod]         # just one module, all of it
         res.update(module=mod, exporter=Path(cmd[-2]).parents[3].name if len(cmd) > 2 else Path(cmd[0]).name)
         with tempfile.TemporaryFile() as err:
             p = subprocess.Popen(["nice", "-n", "19"] + list(map(str, cmd)), cwd=ctx.folder, stdin=subprocess.DEVNULL,
@@ -3441,7 +3589,7 @@ def export_check(ctx: Ctx, a=None) -> dict:
             finally:
                 p.kill(); p.stdout.close(); p.wait()
             err.seek(0); msg = err.read().decode(errors="replace").strip()
-        want = TOOLCHAIN.rsplit(":v", 1)[-1]
+        want = ctx.p["toolchain"].rsplit(":v", 1)[-1]
         try:
             got = json.loads(first)["meta"]["lean"]["version"]
         except (ValueError, KeyError, TypeError):
@@ -4022,7 +4170,7 @@ def cmd_sign(ctx: Ctx, a):
     out = write_record(ctx, make_record(ctx, a))
     print(f"signed: records now carry \"sign_statement\": true\n{out}")
     send_now(ctx, a, "signed")
-    share_nudge(ctx, "signed" if record_level(rec) >= 2 else "signed_300k" if not ctx.p["levels"] else "signed_build")
+    share_nudge(ctx, "signed" if record_level(rec) >= 2 else ("signed_erh" if ctx.proof == "erh" else "signed_300k") if not ctx.p["levels"] else "signed_build")
     return 0
 
 
@@ -4098,7 +4246,7 @@ def build_times(ctx: Ctx) -> dict:
 def page_data(ctx: Ctx):
     """data.json for the local page: one byte per module (0 = not compiled, else the log-scaled size of its
     compiled file), library and folder boundaries, what is compiling now, when this build started."""
-    mods = all_modules(ctx.folder)
+    mods = proof_modules(ctx.folder, ctx.p)
     local = compiled_sizes(ctx.lib) if ctx.lib.exists() else {}
     lo, hi = math.log(1e3), math.log(5e7)
     local_b = bytes(0 if m not in local else
@@ -4114,8 +4262,9 @@ def page_data(ctx: Ctx):
         return out
     active = [m for m, _ in compiling_now(ctx) if m in index]
     started, _ = busy_seconds(ctx, bool(supervisor(ctx)))
+    local_compiled = sum(1 for m in mods if m in local) if ctx.p.get("module_roots") else len(local)
     data = {"terrain": {"n": len(mods), "libraries": bounds(1), "folders": bounds(2),
-                        "local_b64": base64.b64encode(local_b).decode(), "local_compiled": len(local),
+                        "local_b64": base64.b64encode(local_b).decode(), "local_compiled": local_compiled,
                         "local_started": iso(started) if started else None,
                         "active": [index[m] for m in active], "active_names": active,
                         "generated": iso(time.time())}}
@@ -4359,8 +4508,9 @@ def main(argv=None):
     hidden = argparse.ArgumentParser(add_help=False)
     hidden.add_argument("--folder", help=argparse.SUPPRESS)        # testing: a build folder other than the fixed one
     hidden.add_argument("--logs", help=argparse.SUPPRESS)          # testing / logs of an older build script
-    hidden.add_argument("--proof", choices=list(PROOFS) + ["both"],
-                        help="which proof: 300k (the new one) or 17m (the original); setup also takes both. "
+    hidden.add_argument("--proof", choices=list(PROOFS) + ["both", "all"],
+                        help="which proof: erh (OpenAI's ERH proof), 300k (grh-lean), or 17m (the original); "
+                             "setup also takes both (300k + 17m) or all (erh + 300k + 17m). "
                              "Default: the one setup chose (17m on a computer set up before setup asked)")
     ap = argparse.ArgumentParser(prog="riemann-at-home", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -4475,11 +4625,11 @@ def main(argv=None):
     if a.cmd == "export" and a.parallel and not a.fast_exit:
         ap.error("--no-fast-exit is for the standard exporter only; leave it out with --parallel")
     try:
-        if a.proof == "both" and a.cmd != "setup":
-            raise Fail("--proof both is for setup only; other commands take --proof 300k or --proof 17m")
+        if a.proof in ("both", "all") and a.cmd != "setup":
+            raise Fail(f"--proof {a.proof} is for setup only; other commands take --proof erh, --proof 300k or --proof 17m")
         ctx = Ctx(a)
         if a.cmd == "recheck" and not ctx.p["levels"]:
-            raise Fail(LEVELS_ONLY_17M + (" (This computer's default is the 300K proof; for the 17M one add --proof 17m.)"
+            raise Fail(LEVELS_ONLY_17M + (f" (This computer's default is the {ctx.p['label']} proof; for the 17M one add --proof 17m.)"
                                           if getattr(a, "proof", None) is None else ""))
         fn = {"setup": cmd_setup, "build": cmd_build, "pause": cmd_pause, "resume": cmd_resume, "stop": cmd_stop,
               "status": cmd_status, "sweep": cmd_sweep, "update": cmd_update, "record": cmd_record, "finish": cmd_finish, "name": cmd_name, "submit": cmd_submit, "page": cmd_page,

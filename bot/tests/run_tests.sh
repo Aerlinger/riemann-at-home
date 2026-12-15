@@ -196,6 +196,8 @@ print "=== the 300K proof's optional export: hashes gathered, badge only with a 
 python3 -I tests/check_export300k.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
 print "=== 300K export reference pinned"
 python3 -I tests/check_pin300k.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
+print "=== third proof, ERH: constants, strict checks, 8-tier ranking weights, export, poll (2026-12-14)"
+python3 -I tests/check_erh.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
 print "=== tool 1.2.0: known tool, export_exporter / export_fast_exit (ops #64)"
 python3 -I tests/check_v120.py && echo "--> ok" || { echo "--> TEST FAILED"; fails=$((fails+1)); }
 print "=== Fastest time: each person's fastest whole build (ops #75)"

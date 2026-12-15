@@ -55,7 +55,8 @@ FORMAT = "rah/build/1"
 KNOWN_TOOLS = {"riemann-at-home 1.0.0", "riemann-at-home 1.1.0", "riemann-at-home 1.2.0",   # 1.2.0: ops #64
                "riemann-at-home 1.3.0",   # 1.3.0: a re-run on the same computer is a new build (2026-11-29)
                "riemann-at-home 1.4.0",   # 1.4.0: opt-in graph build (`build --ninja`), ops #97
-               "riemann-at-home 1.4.1"}   # 1.4.1: graph build applies each lean_lib's leanOptions, ops #100
+               "riemann-at-home 1.4.1",   # 1.4.1: graph build applies each lean_lib's leanOptions, ops #100
+               "riemann-at-home 1.5.0"}   # 1.5.0: third proof, OpenAI's ERH Lean proof (2026-12-14)
 ARCHIVE_SHA256 = "9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc"
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
 MATHLIB_REV = "0df444a360eaa60ab8c11dca51a86af692955474"
@@ -131,6 +132,19 @@ PROOFS = {
              # builders' exports agreed on this hash and size (CONTRACT "300K export"); a match earns the 300K
              # EXPORT REPRODUCED badge, a different one is carried but earns nothing
              "export_sha256": "baf221c81749bf4bcbd6cd56238adfb4e8e780c38ef92d6a7ab458d57df36fc1", "export_bytes": 4_485_867_644},
+    # OpenAI's ERH proof (https://github.com/openai/math, Apache-2.0), lean/ subtree at the pinned commit.
+    # Checks cover OpenAI's challenge statements; whether those say what the papers claim is a separate question.
+    "erh": {"key": "erh", "label": "ERH", "title": "OpenAI's ERH proof (openai/math, lean/)", "n": 1081,
+            "modules_txt": HERE / "modules-erh.txt",
+            "modules_sha256": "fbf0f7ca239ae389c2bd8be1782b328f7299c6dd21be9b0aa4e4b4314c9df725",
+            "source_field": "source_commit", "source": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+            "toolchain": "leanprover/lean4:v4.34.1", "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+            "build_folders": {"/Users/Shared/riemann-at-home/erh", "/opt/riemann-at-home/erh"},
+            "axioms": EXPECTED_AXIOMS,
+            "levels": False,
+            "digest_reference": False,
+            "export_sha256": "496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea",
+            "export_bytes": 1_409_299_652},
 }
 DEFAULT_PROOF = "17m"
 EXPORT_300K_AGREE = 3                 # independent builders with one 300K export hash before it is pinned
@@ -345,7 +359,7 @@ def check_record(rec, author: str, repo_path: str, prev, check_digest=False, now
                    "Use a display name (`riemann-at-home name \"...\"`) or none")
     levels_here = [k for k in rec if k in LEVEL_FIELDS and k not in optional]
     if levels_here:
-        rej.append(f"{levels_here} are 17M only: the {P['label']} proof has no export reference yet, so a whole "
+        rej.append(f"{levels_here} are 17M only: only 17M has Levels/checkers; a whole {P['label']} "
                    "build with the expected axioms is its finish")
     extra = [k for k in rec if k not in fields and k not in optional and k != "anonymous" and k not in levels_here]
     if missing: rej.append(f"schema: missing fields {missing}")
@@ -592,6 +606,7 @@ def build_data(dirs, now=None, signed_map=None, firsts=None, published=None) -> 
             t = signed_map.pop(old); signed_map[new] = min(signed_map.get(new) or t, t)
     signatures = []
     exports_300k = {}                                  # sha256 -> names: the 300K export hashes builders got
+    exports_erh = {}                                   # sha256 -> names: the ERH export hashes builders got
     mods = modules()
     people = {}
     for (login, build_id), v in load_accepted(dirs, now=now).items():
@@ -697,6 +712,13 @@ def build_data(dirs, now=None, signed_map=None, firsts=None, published=None) -> 
                           and x300.get("export_bytes") == P3["export_bytes"])
         if x300:
             exports_300k.setdefault(x300["export_sha256"], []).append(name)
+        PE = PROOFS["erh"]                             # their newest ERH export, if any
+        xerh = max((v[1] for v in by_proof.get("erh", {}).values() if v[1].get("export_sha256")),
+                   key=lambda r: r["recorded"], default=None)
+        xerh_match = bool(xerh and PE["export_sha256"] and xerh["export_sha256"] == PE["export_sha256"]
+                          and xerh.get("export_bytes") == PE["export_bytes"])
+        if xerh:
+            exports_erh.setdefault(xerh["export_sha256"], []).append(name)
         built = {pk: sorted((r for r in (v[1] for v in by_proof.get(pk, {}).values()) if signs_300k(r)),
                             key=lambda r: r["recorded"]) for pk in PROOFS}
         if not opted_out and (own or any(built.values())):
@@ -709,13 +731,18 @@ def build_data(dirs, now=None, signed_map=None, firsts=None, published=None) -> 
                 badges.append({"kind": "17m", "label": "17M BUILT"})
             if built.get("300k"):
                 badges.append({"kind": "300k", "label": "300K BUILT"})
+            if built.get("erh"):
+                badges.append({"kind": "erh", "label": "ERH BUILT"})
             if level >= 2:
                 badges.append({"kind": "export", "label": "EXPORT REPRODUCED"})
             badges += [{"kind": "recheck", "label": f"RE-CHECKED: {c}"} for c in checkers]
             if x300 and x300_match:
                 badges.append({"kind": "export300k", "label": "300K EXPORT REPRODUCED"})
+            if xerh and xerh_match:
+                badges.append({"kind": "exporterh", "label": "ERH EXPORT REPRODUCED"})
+            first_rec = own or next((built[pk] for pk in PROOFS if built.get(pk)), None)
             e = {"who": shown, "name": name, "first_finished": first, "badges": badges, "level": level,
-                 "checkers": checkers, "machine": mach((own or built.get(DEFAULT_PROOF) or built.get("300k"))[0])}
+                 "checkers": checkers, "machine": mach(first_rec[0])}
             if own:
                 signed_map.setdefault(who, own[0]["recorded"])
                 e.update(signed=signed_map[who], via="signed")
@@ -769,12 +796,13 @@ def build_data(dirs, now=None, signed_map=None, firsts=None, published=None) -> 
     order = list(PROOFS)
 
     def place(x):
-        """Tier first (more proofs finished; then the heavier proof: PROOFS order), then inside the tier who
-        finished its first proof first; partial builds by modules (17M first), then since."""
+        """Tier first (strict lexicographic proof weight in PROOFS order: 17m > 300k > erh, so 300k+erh never beats
+        17m), then inside the tier who finished its first proof first; partial builds by modules (17M first), then since."""
         fin = [order.index(pk) for pk in order if (x["proofs"].get(pk) or {}).get("whole")]
         if fin:
-            return (0, -len(fin), fin, x["proofs"][order[fin[0]]]["rank"], (), x["since"], x["_login"])
-        return (1, 0, [], 0, tuple(-(x["proofs"].get(pk) or {}).get("modules", 0) for pk in order), x["since"], x["_login"])
+            weight = sum(1 << (len(order) - 1 - i) for i in fin)
+            return (0, -weight, x["proofs"][order[fin[0]]]["rank"], (), x["since"], x["_login"])
+        return (1, 0, 0, tuple(-(x["proofs"].get(pk) or {}).get("modules", 0) for pk in order), x["since"], x["_login"])
     rows.sort(key=place)
     for row in rows:
         del row["_login"]
@@ -803,10 +831,13 @@ def build_data(dirs, now=None, signed_map=None, firsts=None, published=None) -> 
         # first to finish comes first, like the leaderboard (one joint statement, 2026-11-27)
         "signatures": sorted(signatures, key=lambda x: (x["first_finished"], x["name"])),
         "validated": VALIDATED,
-        # the 300K proof's optional export: the pinned reference, and everyone's hash, most agreed first
+        # the 300K and ERH proofs' optional exports: pinned reference and everyone's hash, most agreed first
         "export_300k": {"reference": PROOFS["300k"]["export_sha256"], "agree_needed": EXPORT_300K_AGREE,
                         "builders": sum(len(v) for v in exports_300k.values()),
                         "hashes": {h: sorted(v) for h, v in sorted(exports_300k.items(), key=lambda kv: (-len(kv[1]), kv[0]))}},
+        "export_erh": {"reference": PROOFS["erh"]["export_sha256"], "agree_needed": EXPORT_300K_AGREE,
+                       "builders": sum(len(v) for v in exports_erh.values()),
+                       "hashes": {h: sorted(v) for h, v in sorted(exports_erh.items(), key=lambda kv: (-len(kv[1]), kv[0]))}},
         # Lean crashes reported by builds (the tool restarts a crashed build): which module, how often, for whom
         "crashes": sorted(({**c, "codes": sorted(c["codes"]), "names": sorted(c["names"])} for c in crashes.values()),
                           key=lambda c: (-len(c["names"]), -c["times"], c["module"])),
@@ -893,9 +924,11 @@ def homepage_markdown(data: dict, index_html: str) -> str:
         "Every independent build of the AI proof of the Riemann Hypothesis.",
         "",
         f"Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has {f(n)} modules. A second, much shorter "
-        "proof (300K: the readable edition of grh-lean, about 300,000 lines) is built the same way. Volunteers build "
-        "them on their own computers with the official tools, and each computer reports its progress through a "
-        "public GitHub pull request. A bot checks every report and publishes this page.",
+        "proof (300K: the readable edition of grh-lean, about 300,000 lines) and a third entry proof (ERH: OpenAI's "
+        "Lean 4.34.1 formalization of the Extended Riemann Hypothesis in openai/math, 1,081 modules; checks cover "
+        "OpenAI's challenge statements, not whether they say what the papers claim) are built the same way. "
+        "Volunteers build them on their own computers with the official tools, and each computer reports its progress "
+        "through a public GitHub pull request. A bot checks every report and publishes this page.",
         "",
         f"- Live page: {SITE_URL}",
         "- Code and instructions: https://github.com/riemann-at-home/riemann-at-home",
@@ -945,7 +978,21 @@ def homepage_markdown(data: dict, index_html: str) -> str:
                 + [r for r in rs if (r.get("level") or 0) < 2])
     out += ["## Leaderboard", ""]
     rank, any_row = 0, False
-    for t, title in [("+".join(info), "Both proofs built")] + [(pk, f"{v['label']} proof built") for pk, v in info.items()]:
+    pkeys = list(info)
+    tier_list = []
+    for mask in range((1 << len(pkeys)) - 1, 0, -1):
+        ks = [pkeys[i] for i in range(len(pkeys)) if mask & (1 << (len(pkeys) - 1 - i))]
+        tk = "+".join(ks)
+        if tk == "17m+300k+erh":
+            title = "All three proofs built"
+        elif tk == "17m+300k":
+            title = "Both proofs built"
+        elif len(ks) == 1:
+            title = f"{info[ks[0]]['label']} proof built"
+        else:
+            title = " and ".join(info[k]["label"] for k in ks) + " proofs built"
+        tier_list.append((tk, title))
+    for t, title in tier_list:
         rs = tiers.get(t) or []
         if not rs:
             continue

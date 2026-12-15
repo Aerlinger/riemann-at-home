@@ -9,20 +9,33 @@ A proof of the Riemann Hypothesis, written with AI and checked in Lean, was publ
 do the same and watch it add up: the proof is 175,187 Lean modules, and the page shows how many people have built each
 one, who is building right now, and who has built the whole thing.
 
-## Two proofs: start with the new one (300K)
+## Three proofs: start with ERH or 300K
 
-A second, much shorter Lean proof appeared: grh-lean by Luke Sernau (https://github.com/lsernau/grh-lean,
-Apache-2.0). Riemann@home builds its readable edition (`grh/`, about 300,000 lines, 803 modules) as **300K**, next to
-the original **17M** build. `setup` asks which one to build: 1) the new proof (300K, recommended and the default),
-2) the original (17M, the big challenge), or 3) both (new first). 300K: pinned commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Lean 4.35.0, Mathlib `56a00585`, folder macOS
-`/Users/Shared/riemann-at-home/grh`, Linux `/opt/riemann-at-home/grh`; 20 min to 2 h on most computers. A whole 300K
-build whose five theorems use only the three standard axioms is its finish. Its export then runs by itself (about
-5 minutes, nothing written to disk; `--no-export` skips it, `riemann-at-home export --proof 300k` runs it later), and
-earns the 300K EXPORT REPRODUCED badge on the joint statement when it matches the reference (pinned 2026-11-28).
-300K builds are submitted like 17M ones (one pull request per build, the record says `"proof": "300k"`)
-and ranked on the leaderboard. Its switch shows two lists, 17M and 300K, each by time to build (fastest first), or everyone in the order they finished. Computers already set up for 17M keep working exactly as before (add the new proof with
-`setup --proof 300k`, then `build --proof 300k`).
+Riemann@home now supports three Lean proofs, all checked with the same three standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`):
+
+- **ERH (easy first proof, recommended for new validators):** OpenAI's Lean 4.34.1 formalization of the Extended
+  Riemann Hypothesis in [openai/math](https://github.com/openai/math) (`lean/`, Apache-2.0, pinned commit
+  `0a7d702ba75db81ba09de7600adeefcd637588c1`, Mathlib `d13f23b7`, 1,081 modules, 199,784 lines). Folder: macOS
+  `/Users/Shared/riemann-at-home/erh`, Linux `/opt/riemann-at-home/erh`. Measured on an 18-core Apple M5 Max:
+  13.5 min build (about 15 min to 2 h on most computers, ~16 GB disk total, ~6 GB peak per Lean worker), and a
+  69-second streamed export (~9 GB RAM, 1.4 GB streamed, matching Andrew Sutherland's reference sha256
+  `496f3f5c...46ea`). ERH builds with Lake (`--ninja` is for proofs with `lakefile.toml`). Note: these checks cover
+  OpenAI's challenge statements; whether those statements say what the papers claim is a separate question.
+- **300K:** grh-lean by Luke Sernau (https://github.com/lsernau/grh-lean, Apache-2.0), readable edition (`grh/`,
+  about 300,000 lines, 803 modules), pinned commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Lean 4.35.0, Mathlib
+  `56a00585`, folder macOS `/Users/Shared/riemann-at-home/grh`, Linux `/opt/riemann-at-home/grh`; 20 min to 2 h on
+  most computers (~25 GB disk).
+- **17M (the big challenge, counts most on the leaderboard):** Levent Alpöge's original 175,187-module proof
+  (Lean 4.33.1, Mathlib `0df444a3`).
+
+`setup` asks which proof to build: 1) ERH (easy first proof, default), 2) 300K, 3) 17M (the big challenge), or
+4) all three (ERH first, then 300K, then 17M). You can also pass `--proof erh`, `--proof 300k`, `--proof 17m`,
+`--proof both` (300K + 17M), or `--proof all`. For both ERH and 300K, a whole build with the three standard axioms
+runs its streamed export automatically (`--no-export` skips it; `riemann-at-home export --proof erh` or `--proof 300k`
+runs it later) and earns its EXPORT REPRODUCED badge when it matches the pinned reference. On the leaderboard, proofs
+are weighted strictly `17M > 300K > ERH` so existing 17M and 300K ranks stay unchanged. Computers already set up for
+17M or 300K keep working as before (add ERH with `setup --proof erh`, then `build --proof erh`).
 
 ## Join with an AI assistant
 
@@ -32,7 +45,7 @@ Paste this into Claude, ChatGPT, or another assistant that can run commands:
 > Please clone https://github.com/riemann-at-home/riemann-at-home, read its README, and walk me through the volunteer steps:
 > "riemann-at-home setup", then "riemann-at-home build".
 > Once the build is running, start my local dashboard with "riemann-at-home page" and open http://localhost:8642 in my browser.
-> The 300K proof exports itself when its build finishes (about 5 minutes); leave that on. If I build the 17M proof and it finishes, help me run "riemann-at-home export".
+> The ERH and 300K proofs export themselves when their builds finish (about 1 to 5 minutes); leave that on. If I build the 17M proof and it finishes, help me run "riemann-at-home export".
 > Ask me before installing anything. During setup, show me the tool's notice about what it posts to GitHub and ask me once; if I agree, it posts my progress on its own from then on, so don't ask me again for each update. Setup also shows the joint statement: signing is on by default when my build qualifies, so tell me I can say no then, or withdraw any time with "riemann-at-home sign --cancel".
 
 ## Join by hand
@@ -72,8 +85,7 @@ optional export step (7) needs a lot.
    on the leaderboard instead of your GitHub username. It's only a label: your pull request on GitHub always shows
    your username, so nobody here is anonymous.
 6. **See your own build.** `python3 -I cli/riemann-at-home page` opens a local page for this computer.
-7. **Export.** 300K: runs by itself right after a whole build (about 5 minutes, 4.5 GB streamed, nothing written to
-   disk); if you skipped it, `python3 -I cli/riemann-at-home export --proof 300k`. 17M (Level 2, optional): when the whole proof is built, run `python3 -I cli/riemann-at-home update`, then
+7. **Export.** ERH and 300K: run by themselves right after a whole build (ERH: about 1 to 2 minutes, 1.4 GB streamed, ~9 GB RAM; 300K: about 5 minutes, 4.5 GB streamed; nothing written to disk); if you skipped it, `python3 -I cli/riemann-at-home export --proof erh` or `--proof 300k`. 17M (Level 2, optional): when the whole proof is built, run `python3 -I cli/riemann-at-home update`, then
    `python3 -I cli/riemann-at-home export`. It exports the compiled proof (61.6 GB, hashed as it streams, nothing
    written to disk) and checks it is bit for bit the reference export; a match is what lets you sign. It takes 2 to 3
    hours and a lot of memory: it peaks around 145 GB. With 140 GB or more it is comfortable; with 96 to 140 GB it

@@ -103,30 +103,30 @@
   .lvl{color:#000;font-size:9px;letter-spacing:1px;padding:1px 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
   .fastest{color:#ff6ec7;font-weight:bold}.lvl.fastb{background:#ff6ec7;color:#000;font-weight:bold}
   .lvl.l2{background:#7dff95}.lvl.l3{background:#7fd8ff}
-  /* second proof (CONTRACT "Several proofs", 2026-11-25): per-proof badges, 17M gold and 300K violet */
-  .whole.p17{background:#ffd23f}.whole.p3{background:#c9a7ff}.run .whole{margin-left:0;flex:none}
+  /* second and third proofs (CONTRACT "Several proofs"): per-proof badges, 17M gold, 300K violet, ERH mint */
+  .whole.p17{background:#ffd23f}.whole.p3{background:#c9a7ff}.whole.perh{background:#5eead4}.run .whole{margin-left:0;flex:none}
   .nav{position:absolute;right:22px;top:18px;display:flex;gap:6px;z-index:3}
   .nav a{font:bold 11px Arial;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:5px 10px;
          color:#b9d0ff;border:1px solid #2f5bd8;background:#000}
   .nav a.on{color:#fff;background:linear-gradient(#2f5bd8,#13308f)}
   .global.view-statement .boardview,.global.view-statement .joinview{display:none}
-  .stview .honor{height:736px}
-  #sigs{height:755px}   /* fills its panel to the bottom edge (the Scroll bar sat 20 px above it) */
+  .stview .honor{height:820px}
+  #sigs{height:839px}   /* fills its panel to the bottom edge (the Scroll bar sat 20 px above it) */
   /* the signatures scroll inside their panel on desktop: a solid footer says so, instead of a row sliced at the edge */
   .sigmore{position:sticky;bottom:-4px;padding:7px 10px;background:#13308f;border-top:1px solid #6f8fff;color:#fff;font-size:12px;font-weight:bold;text-align:center}
   @media (max-width: 999px){.sigmore{display:none}}
-  @media (max-width: 420px){body .funnel{grid-template-columns:1fr 46px}body .funnel .fl{grid-column:1 / -1}}   /* body: beats the .funnel rule below */
+  @media (max-width: 420px){body .funnel{grid-template-columns:1fr 46px}body .funnel .fl{grid-column:1 / -1}.run .top{flex-wrap:wrap;row-gap:2px}.run .stl{margin-left:0}}   /* body: beats the .funnel rule below */
   /* 300K joint statement (issue #76), under the 17M one */
   .stmt .badgekey{list-style:none;padding-left:0;margin:0 0 8px}.stmt .badgekey li{margin:0 0 6px}
-  .stmt .badgekey .lvl{margin:0 6px 0 0}.lvl.b17{background:#ffd23f}.lvl.b3{background:#ff9ae8}.lvl.x3{background:#b6ff7d}
+  .stmt .badgekey .lvl{margin:0 6px 0 0}.lvl.b17{background:#ffd23f}.lvl.b3{background:#ff9ae8}.lvl.berh{background:#5eead4}.lvl.x3{background:#b6ff7d}.lvl.xerh{background:#99f6e4}
   .sig .via{color:#8fa0e8;font-size:10.5px;font-style:italic}
   .signnote{margin:8px 0 0;color:#9fb3e8;font-size:11px;line-height:1.45}
   .sig .via{color:#7f9fdf;font-size:10px;font-style:italic}
   .global .stview{display:none}.global.view-statement .stview{display:block}
-  .stmt{height:738px;overflow-y:auto;padding:6px 12px 8px;color:#dfe7ff;font-weight:normal;font-size:12px;line-height:1.5}
+  .stmt{height:822px;overflow-y:auto;padding:6px 12px 8px;color:#dfe7ff;font-weight:normal;font-size:12px;line-height:1.5}
   .stmt h4{margin:2px 0 6px;color:#ffd23f;font-size:13px;letter-spacing:.3px}
   .stmt p{margin:0 0 7px}.stmt ol{margin:0 0 7px;padding-left:20px}.stmt li{margin-bottom:2px}
-  .stmt a{color:#7fd8ff}.stmt code{font-family:"Courier New",monospace;color:#7dff95}
+  .stmt a{color:#7fd8ff}.stmt code{font-family:"Courier New",monospace;color:#7dff95;white-space:nowrap}
   .sofar{margin:10px 0 8px;padding-top:8px;border-top:1px solid rgba(120,160,255,.35)}
   .sofar h5{margin:0 0 5px;color:#ffd23f;font-size:12px;letter-spacing:1px;text-transform:uppercase}
   .sofar h5 .asof{color:#7f9fdf;font-size:10px;letter-spacing:.5px;text-transform:none;margin-left:6px}
@@ -169,7 +169,7 @@
   .pb i{position:absolute;left:0;top:0;bottom:0;background:#3a6bff linear-gradient(100deg,transparent 0 40%,rgba(255,255,255,.55) 50%,transparent 60% 100%) no-repeat;
         background-size:60px 100%;animation:shimmer 2.4s linear infinite}
   @keyframes shimmer{0%{background-position:-60px 0}100%{background-position:400px 0}}
-  #board .note{color:#b9d0ff}#running .note{color:#9fd8ae}
+  #board .note{color:#d8e6ff;font-size:12px;line-height:1.45}#board .note code{white-space:nowrap}#running .note{color:#9fd8ae}
   .stack .honor{height:auto;overflow:visible}
   .joinview,.runview{box-sizing:border-box}
   /* Building now: compact rows (owner, 2026-11-23) */
@@ -181,11 +181,13 @@
   .tier.w{color:#ffd23f;background:rgba(0,0,0,.3)}.tier.r{color:#c9f5d4;background:rgba(0,0,0,.3)}.tier.x{color:#b9d0ff;background:rgba(0,0,0,.3)}
   .tier.b{color:#1a1200;background:linear-gradient(90deg,#ffd23f,#c9a7ff 70%,rgba(201,167,255,.7))}
   .tier.k{color:#1a0f2e;background:linear-gradient(90deg,#c9a7ff,#e4d6ff 60%,rgba(201,167,255,.7))}
+  .tier.e{color:#061a1c;background:linear-gradient(90deg,#7ff5e3,#b8faee 70%,rgba(127,245,227,.88))}
   .vrow.both{background:linear-gradient(90deg,rgba(255,210,63,.22),rgba(201,167,255,.10))}
   .wrow.k3{background:rgba(201,167,255,.07)}.wrow.k3 .av{box-shadow:0 0 0 2px #c9a7ff}
+  .wrow.ke{background:rgba(94,234,212,.07)}.wrow.ke .av{box-shadow:0 0 0 2px #5eead4}
   /* compact leaderboard (2026-11-25, temporary; COMPACT in the board code) */
   .crow{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid rgba(255,210,63,.3);background:linear-gradient(90deg,rgba(255,210,63,.16),rgba(255,210,63,.03))}
-  .crow.cw{background:rgba(255,210,63,.06);border-bottom-color:rgba(120,160,255,.16)}.crow.k3{background:rgba(201,167,255,.07)}
+  .crow.cw{background:rgba(255,210,63,.06);border-bottom-color:rgba(120,160,255,.16)}.crow.k3{background:rgba(201,167,255,.07)}.crow.ke{background:rgba(94,234,212,.07)}
   .crow .rk{font-size:17px;color:#ffd23f;width:24px;text-align:center;flex:none}
   .crow .nm{font-size:15px;color:#fff;flex:0 0 auto;min-width:60px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crow .nm a{color:inherit;text-decoration:none}
   .crow .bd{white-space:nowrap;flex:none}.crow .bd .whole,.crow .bd .lvl{margin:0 4px 0 0}.crow .lvl.sg{background:#7fd8ff}
@@ -307,7 +309,7 @@
     <h3>Also checked independently</h3><div id="also" class="honor"></div></div>
   <!-- Joint statement tab (#statement): one letter for every proof, a badge per thing each signatory did
        (owner-approved mock, 2026-11-27): keep exactly -->
-  <div class="extra panel navy stview" style="left:22px;top:598px;width:560px;height:780px">
+  <div class="extra panel navy stview" style="left:22px;top:598px;width:560px;height:864px">
     <h3>Joint statement</h3>
     <div class="stmt">
       <h4>Riemann@home: a joint statement from independent builders</h4>
@@ -316,17 +318,19 @@
       <ul class="badgekey">
         <li><span class="lvl b17">17M BUILT</span> compiled all 175,187 modules of Levent Alpöge's proof (released November 20, 2026; archive sha256 <code>9631b4f0…c7fc</code>, Lean 4.33.1).</li>
         <li><span class="lvl b3">300K BUILT</span> compiled all 803 modules of the 300K-line proof of the Riemann Hypothesis and Dirichlet GRH (lsernau/grh-lean at <code>72fead10…7207</code>, Lean 4.35.0).</li>
+        <li><span class="lvl berh">ERH BUILT</span> compiled all 1,081 modules of OpenAI's ERH proof (openai/math at <code>0a7d702b…88c1</code>, Lean 4.34.1).</li>
         <li><span class="lvl l2">EXPORT REPRODUCED</span> exported the compiled 17M proof and reproduced the same raw export file as other independent builders (sha256 <code>5ea74b91…244e</code>).</li>
         <li><span class="lvl l3">RE-CHECKED</span> re-checked that export with an independent checker written separately from Lean's own kernel, named on the badge.</li>
         <li id="x3key" style="display:none"><span class="lvl x3">300K EXPORT REPRODUCED</span> exported the compiled 300K proof and reproduced the reference export (sha256 <code id="x3sha"></code>).</li>
+        <li id="xerhkey"><span class="lvl xerh">ERH EXPORT REPRODUCED</span> exported the compiled ERH proof and reproduced Andrew Sutherland's reference export (sha256 <code id="xerhsha">496f3f5c…46ea</code>).</li>
       </ul>
-      <p>We do not certify the mathematics. That the theorems state the Riemann Hypothesis (and Dirichlet GRH) as intended was checked by the Lean and Mathlib communities. Each name is tied to that builder's GitHub account and published build record.</p>
+      <p>We do not certify the mathematics. That the theorems state the Riemann Hypothesis (and Dirichlet GRH) as intended was checked by the Lean and Mathlib communities. For ERH, our checks cover OpenAI's challenge statements; whether those statements say what the papers claim is a separate question. Each name is tied to that builder's GitHub account and published build record.</p>
       <p>We join the Lean and Mathlib communities in congratulating Levent Alpöge.</p>
       <div class="sofar" id="sofar"></div>
       <p class="signnote">Signing is on by default when a build qualifies; you see this statement first and can withdraw any time with <code>riemann-at-home sign --cancel</code>. Builders who finished before signing was on by default were added from their build records; to be removed, run that command or ask in an issue.</p>
       <span class="btn" id="pdf" style="margin-left:0" title="Opens the print dialog: choose “Save as PDF”">DOWNLOAD PDF</span>
     </div></div>
-  <div class="extra panel blue stview" style="left:598px;top:598px;width:380px;height:780px">
+  <div class="extra panel blue stview" style="left:598px;top:598px;width:380px;height:864px">
     <h3 id="sighead">Signatures</h3><div id="sigs" class="honor"></div></div>
 </div>
 <!-- Plain-language explainer for newcomers (owner, 2026-11-22). The bot copies this section into index.md: keep it to
@@ -382,9 +386,9 @@ document.addEventListener("error", e => { const t = e.target;
 const person = (p, cls = "") => p.who ? link(p, esc(nameOf(p)), cls) : `<span${cls ? ` class="${cls}"` : ""}>${esc(nameOf(p))}</span>`;
 // Several proofs (CONTRACT 2026-11-25): data.json may carry `proofs` (top level, per row) and `tier`; a running or
 // latest entry says "proof" when it is not 17M. Without them (older data.json) everything is 17M, as before.
-const proofN = (D, p) => !p || !p.proof || p.proof === "17m" ? N : (D.proofs?.[p.proof]?.n || (p.proof === "300k" ? 803 : N));
+const proofN = (D, p) => !p || !p.proof || p.proof === "17m" ? N : (D.proofs?.[p.proof]?.n || (p.proof === "300k" ? 803 : p.proof === "erh" ? 1081 : N));
 const proofTag = (D, p) => !p || !p.proof || p.proof === "17m" ? ""
-  : `<span class="whole${p.proof === "300k" ? " p3" : ""}">${esc(D.proofs?.[p.proof]?.label || String(p.proof).toUpperCase())}</span>`;
+  : `<span class="whole${p.proof === "300k" ? " p3" : p.proof === "erh" ? " perh" : ""}">${esc(D.proofs?.[p.proof]?.label || String(p.proof).toUpperCase())}</span>`;
 const kv = rows => `<div class="kv">${rows.map(([k, v, c]) => `<div class="k">${k}</div><div class="v ${c||""}">${v}</div>`).join("")}</div>`;
 const DPR = Math.max(1, window.devicePixelRatio || 1);
 function ctx2d(id) {                       // draw at full screen resolution (Retina = 2x)
@@ -456,7 +460,7 @@ const prompt = `I'd like to help build the Lean proof of the Riemann Hypothesis 
 Please clone https://github.com/riemann-at-home/riemann-at-home, read its README, and walk me through the volunteer steps:
 "riemann-at-home setup", then "riemann-at-home build".
 Once the build is running, start my local dashboard with "riemann-at-home page" and open http://localhost:8642 in my browser.
-The 300K proof exports itself when its build finishes (about 5 minutes); leave that on. If I build the 17M proof and it finishes, help me run "riemann-at-home export".
+The ERH and 300K proofs export themselves when their builds finish (about 1 to 5 minutes); leave that on. If I build the 17M proof and it finishes, help me run "riemann-at-home export".
 Ask me before installing anything. During setup, show me the tool's notice about what it posts to GitHub and ask me once; if I agree, it posts my progress on its own from then on, so don't ask me again for each update. Setup also shows the joint statement: signing is on by default when my build qualifies, so tell me I can say no then, or withdraw any time with "riemann-at-home sign --cancel".`;
 $("prompt").textContent = prompt;
 $("copy").onclick = () => { navigator.clipboard.writeText(prompt); $("copy").textContent = "COPIED"; setTimeout(() => $("copy").textContent = "COPY", 1500); };
@@ -467,11 +471,13 @@ const date = t => esc(String(t || "").slice(0, 10));
 const levelBadge = lv => lv >= 3 ? '<span class="lvl l3" title="Export reproduced and re-checked with an independent checker">RE-CHECKED</span>'
                        : lv >= 2 ? '<span class="lvl l2" title="Reproduced the reference proof export">EXPORT REPRODUCED</span>' : "";
 // One joint statement (2026-11-27): everyone listed in the order they first finished, each with their badges.
-const BADGE = {"17m": "b17", "300k": "b3", "export": "l2", "recheck": "l3", "export300k": "x3"};
-// The 300K proof's optional export (2026-11-27): its legend line shows only once a reference is pinned.
+const BADGE = {"17m": "b17", "300k": "b3", "erh": "berh", "export": "l2", "recheck": "l3", "export300k": "x3", "exporterh": "xerh"};
+// The 300K and ERH proofs' optional exports: each legend line shows only once a reference is pinned.
 { const x = DATA.export_300k || {};
   if (x.reference) { $("x3key").style.display = ""; $("x3sha").textContent = `${x.reference.slice(0, 8)}…${x.reference.slice(-4)}`; }
-  else $("x3key").remove(); }
+  else $("x3key").remove();
+  const xe = DATA.export_erh || {}, xeRef = xe.reference || "496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea";
+  $("xerhsha").textContent = `${xeRef.slice(0, 8)}…${xeRef.slice(-4)}`; }
 const badgesOf = g => g.badges || [                     // older data.json (17M signatures only): from the level
   {kind: "17m", label: "17M BUILT"}, ...(g.level >= 2 ? [{kind: "export", label: "EXPORT REPRODUCED"}] : []),
   ...(g.checkers || []).map(c => ({kind: "recheck", label: `RE-CHECKED: ${c}`}))];
@@ -492,6 +498,9 @@ const whenOf = g => g.via === "record" ? `finished ${date(g.first_finished || g.
     (() => { const x = DATA.export_300k || {}, h = Object.keys(x.hashes || {}).length;   // export_300k
              return x.builders ? `<li>${y(x.builders)} exported the 300K proof: ${fmt(h)} distinct hash${h === 1 ? "" : "es"}` +
                (x.reference ? " (reference pinned)." : `, no reference yet (one is pinned once ${x.agree_needed || 3} builders agree).`) + "</li>" : ""; })() +
+    (() => { const x = DATA.export_erh || {}, h = Object.keys(x.hashes || {}).length;    // export_erh
+             return x.builders ? `<li>${y(x.builders)} exported the ERH proof: ${fmt(h)} distinct hash${h === 1 ? "" : "es"}` +
+               (x.reference ? " (reference pinned)." : ".") + "</li>" : ""; })() +
     `</ul>` +
     `<div class="funnel">${labels.map((l, k) => `<span class="fl">${l}</span><span class="ft">` +
       (c[k] ? `<i style="width:${Math.max(1, c[k] / Math.max(1, c[0]) * 100).toFixed(1)}%"></i>` : "") +
@@ -548,17 +557,18 @@ const whole = board.filter(p => p.whole_proof);
 const byValidated = (a, b) => String(a.validated_at || a.finished).localeCompare(String(b.validated_at || b.finished)) || byRank(a, b);
 const signed = new Set((DATA.signatures || []).map(g => g.who || g.name));
 const VALIDATED = DATA.validated || [];
-// Second proof: TIERED when data.json says which proofs it counts; else the board exactly as before (17M only).
-const TIERED = !!(DATA.proofs && DATA.proofs["300k"]);
-const N3 = proofN(DATA, {proof: "300k"});
-const p3 = p => (p.proofs || {})["300k"] || null;
-const has3 = p => !!p3(p)?.whole;
-const tierOf = p => p.tier || (p.whole_proof ? (has3(p) ? "17m+300k" : "17m") : (has3(p) ? "300k" : "partial"));
+// Multiple proofs: TIERED when data.json says which proofs it counts; else the board exactly as before (17M only).
+const TIERED = !!(DATA.proofs && (DATA.proofs["300k"] || DATA.proofs["erh"]));
+const N3 = proofN(DATA, {proof: "300k"}), NERH = proofN(DATA, {proof: "erh"});
+const p3 = p => (p.proofs || {})["300k"] || null, pE = p => (p.proofs || {})["erh"] || null;
+const has3 = p => !!p3(p)?.whole, hasE = p => !!pE(p)?.whole;
+const tierOf = p => p.tier || ([p.whole_proof && "17m", has3(p) && "300k", hasE(p) && "erh"].filter(Boolean).join("+") || "partial");
 const B17 = TIERED ? '<span class="whole p17" title="Built the whole original proof (17M)">17M</span>' : '<span class="whole">WHOLE PROOF</span>';
 const B3 = '<span class="whole p3" title="Built the whole 300K proof (grh-lean)">300K</span>';
-const badges = p => (p.whole_proof ? B17 : "") + (TIERED && has3(p) ? B3 : "");
-// Fastest whole build of each proof, worked out from the data each load (owner, 2026-11-27): that person's time is
-// pink and bold, "fastest 17M build" / "fastest 300K build". A tie on the shown time goes to whoever finished first.
+const BE = '<span class="whole perh" title="Built OpenAI\'s ERH proof (1,081 modules; checks cover OpenAI\'s challenge statements)">ERH</span>';
+const badges = p => (p.whole_proof ? B17 : "") + (TIERED && has3(p) ? B3 : "") + (TIERED && hasE(p) ? BE : "");
+// Fastest whole build of each proof, worked out from the data each load: that person's time is
+// pink and bold, "fastest 17M/300K/ERH build". A tie on the shown time goes to whoever finished first.
 const fastestOf = (get) => { let best = null;
   for (const p of DATA.leaderboard || []) { const k = get(p);
     if (!k || k.build_hours == null) continue;
@@ -572,19 +582,32 @@ const FAST17 = fastestOf(p => p.whole_proof ? {build_hours: p.proofs?.["17m"]?.b
                                                best_seconds: p.proofs?.["17m"]?.best_seconds,
                                                finished: p.proofs?.["17m"]?.finished ?? p.finished} : null);
 const FAST3 = fastestOf(p => has3(p) ? p3(p) : null);
-const isFast = (p, which) => (which === "17m" ? FAST17 : FAST3) === (p.who || p.name);
+const FASTE = fastestOf(p => hasE(p) ? pE(p) : null);
+const PLAB = {"17m": "17M", "300k": "300K", "erh": "ERH"};
+const isFast = (p, which) => (which === "17m" ? FAST17 : which === "300k" ? FAST3 : FASTE) === (p.who || p.name);
 const fast = (p, which, text) => isFast(p, which)
-  ? `<b class="fastest">${text} · fastest ${which === "17m" ? "17M" : "300K"} build</b>` : text;
+  ? `<b class="fastest">${text} · fastest ${PLAB[which]} build</b>` : text;
 // compact rows cut their facts off at the edge: there the time is just pink, and the label is a badge (never cut)
 const fastPink = (p, which, text) => isFast(p, which) ? `<b class="fastest">${text}</b>` : text;
 const fastBadges = p => (isFast(p, "17m") ? '<span class="lvl fastb" title="Fastest whole 17M build">FASTEST 17M</span>' : "")
-                      + (isFast(p, "300k") ? '<span class="lvl fastb" title="Fastest whole 300K build">FASTEST 300K</span>' : "");
+                      + (isFast(p, "300k") ? '<span class="lvl fastb" title="Fastest whole 300K build">FASTEST 300K</span>' : "")
+                      + (isFast(p, "erh") ? '<span class="lvl fastb" title="Fastest whole ERH build">FASTEST ERH</span>' : "");
 const facts3 = p => { const k = p3(p), bits = [fast(p, "300k", `300K in ${hours(k.build_hours) || "?"}`)];
   if (!p.whole_proof && k.machine) bits.push(esc(k.machine));
   return bits.join(" · "); };
-const facts = p => { if (TIERED && !p.whole_proof && has3(p)) {      // 300K only: its own build
+const factsE = p => { const k = pE(p), bits = [fast(p, "erh", `ERH in ${hours(k.build_hours) || "?"}`)];
+  if (!p.whole_proof && !has3(p) && k.machine) bits.push(esc(k.machine));
+  return bits.join(" · "); };
+const facts = p => { if (TIERED && !p.whole_proof && has3(p)) {      // 300K (or 300K+ERH)
     const k = p3(p), bits = [`all ${fmt(k.n || N3)} 300K modules`];
     if (k.build_hours != null) bits.push(fast(p, "300k", `built in ${hours(k.build_hours)}`));
+    if (k.machine) bits.push(esc(k.machine));
+    if (k.computers > 1) bits.push(`${k.computers} computers`);
+    if (hasE(p)) bits.push(factsE(p));
+    return bits.join(" · "); }
+  if (TIERED && !p.whole_proof && hasE(p)) {                         // ERH only
+    const k = pE(p), bits = [`all ${fmt(k.n || NERH)} ERH modules`];
+    if (k.build_hours != null) bits.push(fast(p, "erh", `built in ${hours(k.build_hours)}`));
     if (k.machine) bits.push(esc(k.machine));
     if (k.computers > 1) bits.push(`${k.computers} computers`);
     return bits.join(" · "); }
@@ -593,6 +616,7 @@ const facts = p => { if (TIERED && !p.whole_proof && has3(p)) {      // 300K onl
   if (p.machine) bits.push(esc(p.machine));
   if (p.computers > 1) bits.push(`${p.computers} computers`);
   if (TIERED && has3(p)) bits.push(facts3(p));
+  if (TIERED && hasE(p)) bits.push(factsE(p));
   return bits.join(" · "); };
 // VALIDATORS: built the whole proof and reproduced the reference export (Level 2+), in the order they got there.
 const vRow = (p, rk, cls = "") => `<div class="vrow${cls}" data-who="${esc(p.who || p.name)}"><span class="rk">${rk}</span>${avatar(p, 72)}<div class="body">` +
@@ -601,7 +625,7 @@ const vRow = (p, rk, cls = "") => `<div class="vrow${cls}" data-who="${esc(p.who
     `<div class="facts">${facts(p)}${p.export?.done && p.export.matches ? ` · export matched in ${dur(p.export.seconds)}` : ""}</div></div></div>`;
 const wRow = (p, cls = "") => `<div class="wrow${cls}" data-who="${esc(p.who || p.name)}">${avatar(p, 52)}<div class="body"><div class="nm">${person(p)}${badges(p)}` +
     (TIERED && signed.has(p.who || p.name) ? '<span class="lvl sg" title="Signed the joint statement">SIGNED</span>' : "") + `</div>` +
-    `<div class="facts">${facts(p)} · finished ${date(p.whole_proof ? (p.finished || p.since) : (p3(p)?.finished || p.since))}</div>${exportLine(p.export)}</div></div>`;
+    `<div class="facts">${facts(p)} · finished ${date(p.whole_proof ? (p.finished || p.since) : (p3(p)?.finished || pE(p)?.finished || p.since))}</div>${exportLine(p.export)}</div></div>`;
 // The board as an ordered list: a tier header {hdr}, a note {note}, or a row {p, v (validator), rank, cls}.
 const items = [];
 let rank = 0;
@@ -615,32 +639,40 @@ if (!TIERED) {
   if (!validators.length) items.push({note: `<div class="note">No one yet. Build the whole proof and reproduce the export to be the first.</div>`});
   if (built.length) { items.push({hdr: `<div class="tier w">Whole proof built <small>next: reproduce the export</small></div>`}); add17(built, ""); }
 } else {
-  // ONE board, tiers: both proofs, then the 17M build, then the 300K proof. Inside a 17M tier the validators (export
-  // reproduced) come first with their rank, as before; partial builds stay under Building now.
+  // ONE board, strict lexicographic weight order (17m > 300k > erh, so 300k+erh never beats 17m).
   const tier = t => board.filter(p => tierOf(p) === t);
-  const both = tier("17m+300k"), big = tier("17m");
-  const small = tier("300k").sort((a, b) => (p3(a)?.rank ?? 1e9) - (p3(b)?.rank ?? 1e9) || String(a.since).localeCompare(String(b.since)));
+  const byP = fn => (a, b) => (fn(a)?.rank ?? 1e9) - (fn(b)?.rank ?? 1e9) || String(a.since).localeCompare(String(b.since));
+  const all3 = tier("17m+300k+erh"), both = tier("17m+300k"), bigE = tier("17m+erh"), big = tier("17m");
+  const k3E = tier("300k+erh").sort(byP(p3)), small = tier("300k").sort(byP(p3)), erhOnly = tier("erh").sort(byP(pE));
+  if (all3.length) { items.push({hdr: `<div class="tier b">All three proofs <small>built 17M, 300K, and OpenAI's ERH proof</small></div>`}); add17(all3, " both"); }
   if (both.length) { items.push({hdr: `<div class="tier b">Both proofs <small>built the original 17M proof and the new 300K proof</small></div>`}); add17(both, " both"); }
+  if (bigE.length) { items.push({hdr: `<div class="tier b">17M and ERH proofs <small>built the original 17M proof and OpenAI's ERH proof</small></div>`}); add17(bigE, " both"); }
   items.push({hdr: `<div class="tier g">17M build <small>the original proof, all ${fmt(N)} modules; validated = export reproduced bit for bit</small></div>`});
   add17(big, "");
-  if (!big.length && !both.length) items.push({note: `<div class="note">No one yet. Build the whole proof and reproduce the export to be the first.</div>`});
+  if (!big.length && !both.length && !all3.length && !bigE.length) items.push({note: `<div class="note">No one yet. Build the whole proof and reproduce the export to be the first.</div>`});
+  if (k3E.length) { items.push({hdr: `<div class="tier k">300K and ERH proofs <small>built grh-lean (300K) and OpenAI's ERH proof</small></div>`});
+                    for (const p of k3E) items.push({p, v: false, cls: " k3"}); }
   if (small.length) { items.push({hdr: `<div class="tier k">300K proof <small>the new grh-lean proof, all ${fmt(N3)} modules</small></div>`});
                       for (const p of small) items.push({p, v: false, cls: " k3"}); }
+  if (erhOnly.length) { items.push({hdr: `<div class="tier e">ERH proof <small>OpenAI's Lean 4.34.1 ERH proof, ${fmt(NERH)} modules (checks OpenAI's challenge statements, not whether they match the papers)</small></div>`});
+                        for (const p of erhOnly) items.push({p, v: false, cls: " ke"}); }
 }
-// FASTEST view (owner, 2026-11-27): two lists, 17M and 300K, each ranked by time to build that proof, fastest first.
+// FASTEST view: three lists (17M, 300K, ERH), each ranked by time to build that proof, fastest first.
 // The tiered board above stays as the "First to finish" view; a switch at the top of the leaderboard picks one.
 const fastItems = [];
 if (TIERED) {
   // each person's FASTEST whole build of the proof (owner, 2026-11-29, ops #75); older data: the first finish
   const secs17 = p => p.proofs?.["17m"]?.best_seconds ?? p.proofs?.["17m"]?.build_seconds ?? (p.build_hours != null ? p.build_hours * 3600 : null);
   const secs3 = p => p3(p)?.best_seconds ?? p3(p)?.build_seconds ?? (p3(p)?.build_hours != null ? p3(p).build_hours * 3600 : null);
+  const secsE = p => pE(p)?.best_seconds ?? pE(p)?.build_seconds ?? (pE(p)?.build_hours != null ? pE(p).build_hours * 3600 : null);
   const tdur = s => { if (s == null) return "?"; s = Math.round(s);
     if (s >= 3600) { const m = Math.round(s / 60); return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} m`; }
     return `${Math.floor(s / 60)} m ${String(s % 60).padStart(2, "0")} s`; };
   const timed = (list, get) => list.filter(p => get(p) != null).sort((a, b) => get(a) - get(b));
   // one line per person, like the compact board: time first (rows are cut off at their right edge)
   const mrow = (p, rk, s, which, cls) => { const mach = which === "17M" ? (p.proofs?.["17m"]?.best_machine || p.machine)
-                                                                         : (p3(p)?.best_machine || p3(p)?.machine || p.machine);
+    : which === "300K" ? (p3(p)?.best_machine || p3(p)?.machine || p.machine)
+    : (pE(p)?.best_machine || pE(p)?.machine || p.machine);
     return `<div class="crow${cls}${rk > FAST_TOP ? " more" : ""}" data-who="${esc(p.who || p.name)}"><span class="rk">${rk}</span>` +
     `${avatar(p, 30)}<span class="nm">${person(p)}</span><span class="bd">${badges(p)}${levelBadge(p.level)}` +
     (rk === 1 ? `<span class="lvl fastb" title="Fastest whole ${which} build">FASTEST ${which}</span>` : "") +
@@ -648,13 +680,17 @@ if (TIERED) {
     `<span class="facts"><span class="t">${rk === 1 ? `<b class="fastest">${tdur(s)}</b>` : tdur(s)}</span>${mach ? `<span class="m">&nbsp;· ${esc(mach)}</span>` : ""}</span></div>`; };
   const FAST_TOP = 10;
   const moreLink = (n, which) => n > FAST_TOP ? `<a href="#" class="showall fastmore">Show all ${n} ${which} builds ▾</a>` : "";
-  const l17 = timed(board.filter(p => p.whole_proof), secs17), l3 = timed(board.filter(has3), secs3);
+  const l17 = timed(board.filter(p => p.whole_proof), secs17), l3 = timed(board.filter(has3), secs3), lE = timed(board.filter(hasE), secsE);
   fastItems.push(`<div class="fastlist">`);
   fastItems.push(`<div class="tier g">17M build, fastest first <small>the original proof, all ${fmt(N)} modules; ranked by time to build</small></div>`);
   l17.forEach((p, i) => fastItems.push(mrow(p, i + 1, secs17(p), "17M", ""))); fastItems.push(moreLink(l17.length, "17M"));
   fastItems.push(`</div><div class="fastlist">`);
   fastItems.push(`<div class="tier k">300K build, fastest first <small>the new grh-lean proof, all ${fmt(N3)} modules; ranked by time to build</small></div>`);
   l3.forEach((p, i) => fastItems.push(mrow(p, i + 1, secs3(p), "300K", " k3"))); fastItems.push(moreLink(l3.length, "300K"));
+  fastItems.push(`</div><div class="fastlist">`);
+  fastItems.push(`<div class="tier e">ERH build, fastest first <small>OpenAI's Lean 4.34.1 ERH proof, ${fmt(NERH)} modules (checks OpenAI's challenge statements, not whether they match the papers)</small></div>`);
+  if (lE.length) { lE.forEach((p, i) => fastItems.push(mrow(p, i + 1, secsE(p), "ERH", " ke"))); fastItems.push(moreLink(lE.length, "ERH")); }
+  else fastItems.push(`<div class="note">No ERH builds finished yet. Start with <code>riemann-at-home setup --proof erh</code>.</div>`);
 }
 if (TIERED) fastItems.push(`</div>`);
 const fastHTML = fastItems.join("");
@@ -666,17 +702,22 @@ let boardHTML = full, board2HTML = "";
 const rowsAll = items.filter(it => it.p);
 if (COMPACT && rowsAll.length > TOP) {
   const shown = new Set(rowsAll.slice(0, TOP));
-  const cfacts = p => { const k = p3(p), t = [], m = [];     // times (.t) never shrink; the rest (.m) gets "…"
+  const cfacts = p => { const k = p3(p), ke = pE(p), t = [], m = [];     // times (.t) never shrink; the rest (.m) gets "…"
     if (p.whole_proof) {
-      if (p.build_hours != null) t.push(fastPink(p, "17m", (TIERED && k?.whole ? "17M " : "") + hours(p.build_hours)));
+      if (p.build_hours != null) t.push(fastPink(p, "17m", (TIERED && (k?.whole || ke?.whole) ? "17M " : "") + hours(p.build_hours)));
       if (TIERED && k?.whole) t.push(fastPink(p, "300k", `300K ${hours(k.build_hours) || "?"}`));
+      if (TIERED && ke?.whole) t.push(fastPink(p, "erh", `ERH ${hours(ke.build_hours) || "?"}`));
       if (p.export?.done && p.export.matches) t.push(`export ${dur(p.export.seconds)}`);   // a time too: never cut
       if (p.machine) m.push(esc(p.machine));
     } else if (k?.whole) {
-      if (k.build_hours != null) t.push(fastPink(p, "300k", hours(k.build_hours))); if (k.machine) m.push(esc(k.machine)); }
+      if (k.build_hours != null) t.push(fastPink(p, "300k", (ke?.whole ? "300K " : "") + hours(k.build_hours)));
+      if (ke?.whole) t.push(fastPink(p, "erh", `ERH ${hours(ke.build_hours) || "?"}`));
+      if (k.machine) m.push(esc(k.machine));
+    } else if (ke?.whole) {
+      if (ke.build_hours != null) t.push(fastPink(p, "erh", hours(ke.build_hours))); if (ke.machine) m.push(esc(ke.machine)); }
     return (t.length ? `<span class="t">${t.join(" · ")}</span>` : "") +
            (m.length ? `<span class="m">${t.length ? "&nbsp;· " : ""}${m.join(" · ")}</span>` : ""); };
-  const cRow = it => `<div class="crow${it.v ? "" : " cw"}${it.cls === " k3" ? " k3" : ""}" data-who="${esc(it.p.who || it.p.name)}"><span class="rk">${it.v ? it.rank : ""}</span>` +
+  const cRow = it => `<div class="crow${it.v ? "" : " cw"}${it.cls === " k3" ? " k3" : it.cls === " ke" ? " ke" : ""}" data-who="${esc(it.p.who || it.p.name)}"><span class="rk">${it.v ? it.rank : ""}</span>` +
     `${avatar(it.p, 30)}<span class="nm">${person(it.p)}</span><span class="bd">${badges(it.p)}${levelBadge(it.p.level)}${fastBadges(it.p)}` +
     (signed.has(it.p.who || it.p.name) ? '<span class="lvl sg" title="Signed the joint statement">SIGNED</span>' : "") +
     `</span><span class="facts">${cfacts(it.p)}</span></div>`;
@@ -688,17 +729,19 @@ if (COMPACT && rowsAll.length > TOP) {
   }
   const hidden = rowsAll.filter(it => !shown.has(it));
   const nv = hidden.filter(it => it.v).length, nw = hidden.filter(it => !it.v && it.p.whole_proof).length,
-        n3 = hidden.filter(it => !it.p.whole_proof).length;
+        n3 = hidden.filter(it => !it.p.whole_proof && has3(it.p)).length,
+        ne = hidden.filter(it => !it.p.whole_proof && !has3(it.p) && hasE(it.p)).length;
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const parts = [nv && pl(nv, "more validator", "more validators"), nw && pl(nw, "whole proof", "whole proofs"),
-                 n3 && pl(n3, "300K proof", "300K proofs")].filter(Boolean);
+                 n3 && pl(n3, "300K proof", "300K proofs"), ne && pl(ne, "ERH proof", "ERH proofs")].filter(Boolean);
   boardHTML = `${compact}<a href="#" class="showall">Continued below: ${parts.join(", ")} ▾</a>`;
   board2HTML = rest;
 }
 // BUILDING NOW: every unfinished build (one per computer); a whole build that is exporting is already listed above.
-const wholeWho = new Set(whole.map(p => p.who || p.name)), whole3 = new Set(board.filter(has3).map(p => p.who || p.name));
-const nOf = p => proofN(DATA, p), is3 = p => p.proof === "300k";
-const running = (DATA.running || []).filter(p => !(p.modules >= nOf(p) && (is3(p) ? whole3 : wholeWho).has(p.who || p.name)))
+const wholeWho = new Set(whole.map(p => p.who || p.name)), whole3 = new Set(board.filter(has3).map(p => p.who || p.name)),
+      wholeE = new Set(board.filter(hasE).map(p => p.who || p.name));
+const nOf = p => proofN(DATA, p), wholeSet = p => p.proof === "300k" ? whole3 : p.proof === "erh" ? wholeE : wholeWho;
+const running = (DATA.running || []).filter(p => !(p.modules >= nOf(p) && wholeSet(p).has(p.who || p.name)))
   .sort((a, b) => b.modules / nOf(b) - a.modules / nOf(a) || String(nameOf(a)).localeCompare(String(nameOf(b))));
 const GEN = Date.parse(DATA.generated) || Date.now(), STALE_H = 3;   // a build posts every ~10 min while it runs
 const rRows = running.map((p, k) => {
@@ -747,7 +790,8 @@ function personal(DATA) {
   const find = list => (list || []).find(p => key(p) === lc);
   const b = find(DATA.leaderboard), signedIt = !!find(DATA.signatures);
   const r = find((DATA.running || []).filter(e => !e.proof || e.proof === "17m")) || find(DATA.running), rN = proofN(DATA, r);
-  const k3 = b && (b.proofs || {})["300k"], also3 = k3 && k3.whole ? " Also built the 300K proof." : "";
+  const k3 = b && (b.proofs || {})["300k"], kE = b && (b.proofs || {})["erh"];
+  const also3 = (k3 && k3.whole ? " Also built the 300K proof." : "") + (kE && kE.whole ? " Also built OpenAI's ERH proof." : "");
   const nm = esc((b || r || {}).name || who);
   let line, sub;
   if (b && b.whole_proof && b.level >= 2) {
@@ -758,10 +802,13 @@ function personal(DATA) {
     sub = `All ${fmt(N)} modules` + (b.build_hours != null ? `, in ${hours(b.build_hours)}` : "") + ". Next: reproducing the export." + also3;
   } else if (k3 && k3.whole) {
     line = `<span class="hn">${nm}</span> built the 300K Lean proof (grh-lean)`;
-    sub = `All ${fmt(k3.n || proofN(DATA, {proof: "300k"}))} modules` + (k3.build_hours != null ? `, in ${hours(k3.build_hours)}` : "") + ".";
+    sub = `All ${fmt(k3.n || proofN(DATA, {proof: "300k"}))} modules` + (k3.build_hours != null ? `, in ${hours(k3.build_hours)}` : "") + "." + (kE && kE.whole ? " Also built OpenAI's ERH proof." : "");
+  } else if (kE && kE.whole) {
+    line = `<span class="hn">${nm}</span> built OpenAI's ERH Lean proof`;
+    sub = `All ${fmt(kE.n || proofN(DATA, {proof: "erh"}))} modules` + (kE.build_hours != null ? `, in ${hours(kE.build_hours)}` : "") + ".";
   } else if (r) {
     const pct = r.modules / rN * 100;
-    line = `<span class="hn">${nm}</span> is building the ${r.proof === "300k" ? "300K" : "Riemann Hypothesis"} Lean proof`;
+    line = `<span class="hn">${nm}</span> is building the ${r.proof === "300k" ? "300K" : r.proof === "erh" ? "ERH" : "Riemann Hypothesis"} Lean proof`;
     sub = `${pct < 10 ? pct.toFixed(1) : Math.floor(pct)}% done, ${fmt(r.modules)} of ${fmt(rN)} modules, in spare CPU cycles.`;
     const quiet = ((Date.parse(DATA.generated) || Date.now()) - Date.parse(r.recorded)) / 3600e3;
     if (quiet > 3) sub = `${pct < 10 ? pct.toFixed(1) : Math.floor(pct)}% done, ${fmt(r.modules)} of ${fmt(rN)} modules. No update for ${quiet < 48 ? Math.round(quiet) + " h" : Math.round(quiet / 24) + " days"}.`;
@@ -791,7 +838,7 @@ function personal(DATA) {
 // Desktop (owner, 2026-11-23): the Leaderboard full width; under it Join in (left) and Building now (right) side by
 // side, ending level: the prompt box stretches to take up any spare room; Also checked independently below both.
 // Nothing scrolls inside a panel; the page grows. The statement tab keeps its fixed layout.
-const SCREEN_H = 1392, STACK_TOP = 598, STACK_GAP = 16, JOIN_W = 470, STATEMENT_H = 1394;   // panels end at 598 + 780
+const SCREEN_H = 1392, STACK_TOP = 598, STACK_GAP = 16, JOIN_W = 470, STATEMENT_H = 1478;   // panels end at 598 + 864
 function fitBoard() {
   if (PHONE()) return;
   if (document.body.classList.contains("view-statement")) { $("screen").style.height = `${STATEMENT_H}px`; return; }

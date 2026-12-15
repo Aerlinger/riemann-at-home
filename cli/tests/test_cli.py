@@ -1403,7 +1403,7 @@ class Sign300K(unittest.TestCase):
         one proof is a no on all of them (sign_opt_out / sign_when_done are shared choices)."""
         f17, f3 = self.tmp / "f17", self.tmp / "f3"
         f3.mkdir()                                            # only the 300K build exists here
-        with unittest.mock.patch.object(rah, "fixed_folder", lambda pk: f17 if pk == "17m" else f3):
+        with unittest.mock.patch.object(rah, "fixed_folder", lambda pk: f17 if pk == "17m" else (f3 if pk == "300k" else self.tmp / f"f-{pk}")):
             a = types.SimpleNamespace(folder=None, logs=None, proof=None)
             c17 = rah.Ctx(a, proof="17m")
             self.assertEqual([c.proof for c in rah.sign_contexts(c17, a)], ["17m", "300k"])
@@ -2162,17 +2162,21 @@ class Proof300K(unittest.TestCase):
 
     def test_setup_question_default_and_choices(self):
         got, out = self.choose(tty=False)
-        self.assertEqual(got, ["300k"], "no terminal: the new proof")
+        self.assertEqual(got, ["erh"], "no terminal: the easy first proof (ERH)")
         self.assertIn("Which proof do you want to build?", out)
-        self.assertIn("1) The new proof  [300K]  recommended", out)
-        self.assertIn("2) The original proof  [17M]  the big challenge", out)
-        self.assertIn("3) Both  [17M] [300K]  ranks highest", out)
+        self.assertIn("1) OpenAI's ERH proof  [ERH]  easy first proof (recommended)", out)
+        self.assertIn("2) The 300K proof  [300K]", out)
+        self.assertIn("3) The original proof  [17M]  the big challenge", out)
+        self.assertIn("4) All three  [17M] [300K] [ERH]  ranks highest", out)
         self.assertIn("riemann-at-home setup --proof 17m", out)
-        self.assertNotIn("—", out)                     # no em dashes in what volunteers read
-        self.assertEqual(self.choose(tty=True, answer="")[0], ["300k"], "Enter = 1")
-        self.assertEqual(self.choose(tty=True, answer="2")[0], ["17m"])
-        self.assertEqual(self.choose(tty=True, answer="3")[0], ["300k", "17m"], "both: the new proof first")
+        self.assertNotIn("\u2014", out)                # no em dashes in what volunteers read
+        self.assertEqual(self.choose(tty=True, answer="")[0], ["erh"], "Enter = 1")
+        self.assertEqual(self.choose(tty=True, answer="2")[0], ["300k"])
+        self.assertEqual(self.choose(tty=True, answer="3")[0], ["17m"])
+        self.assertEqual(self.choose(tty=True, answer="4")[0], ["erh", "300k", "17m"], "all three: easiest first")
         self.assertEqual(self.choose(tty=False, proof="both")[0], ["300k", "17m"])
+        self.assertEqual(self.choose(tty=False, proof="all")[0], ["erh", "300k", "17m"])
+        self.assertEqual(self.choose(tty=False, proof="erh")[0], ["erh"])
         self.assertEqual(self.choose(tty=False, proof="17m")[0], ["17m"])
         self.assertEqual(self.choose(tty=False, archive="/x/lean.tar.gz")[0], ["17m"], "the 17M archive means 17M")
 
@@ -2180,7 +2184,7 @@ class Proof300K(unittest.TestCase):
         (self.home / "build_id").write_text("0123456789abcdef\n")         # set up before setup asked
         got, out = self.choose(tty=False)
         self.assertEqual(got, ["17m"]); self.assertNotIn("Which proof", out)
-        self.assertIn("setup --proof 300k", out)
+        self.assertIn("setup --proof erh", out)
         ctx = rah.Ctx(self.ns())
         self.assertEqual((ctx.proof, ctx.home, ctx.folder), ("17m", self.home, rah.fixed_folder("17m")))
 
@@ -2768,7 +2772,8 @@ class GraphBuild(Sign300K):
         self.assertNotIn("build_engine", self.rec())
 
     def test_version_is_1_4_1(self):
-        self.assertEqual(rah.VERSION, "1.4.1")
+        self.assertEqual(rah.VERSION, "1.5.0")
+        self.assertIn("riemann-at-home 1.4.1", rah.KNOWN_TOOLS)
 
     @unittest.skipUnless(Path(rah.PROOFS["300k"]["folders"].get(os.uname().sysname, "/x"), ".lake/build/ir/Main.setup.json").is_file(),
                          "needs the real 300K build folder with Lake's Main.setup.json")
@@ -2933,3 +2938,177 @@ class RecheckSmoke(unittest.TestCase):
         finally:
             os.environ.clear(); os.environ.update(old)
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+class ERHProof(unittest.TestCase):
+    """Tool 1.5.0: OpenAI's ERH Lean proof (1,081 modules, import closure, sparse checkout, 5-theorem audit, export)."""
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(dir=TMP, prefix="erh-"))
+        self.home = self.tmp / "h"; self.home.mkdir()
+        self.env = unittest.mock.patch.dict(os.environ, {"RAH_HOME": str(self.home), "RAH_NO_STATS": "1"})
+        self.env.start()
+
+    def tearDown(self):
+        self.env.stop()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def ns(self, **kw):
+        return types.SimpleNamespace(**{"folder": None, "logs": None, "proof": "erh", "archive": None,
+                                        "parts_url": rah.PART_URL, **kw})
+
+    def fake_erh(self, root: Path, compiled=None, extra_compiled=False):
+        P = rah.PROOFS["erh"]
+        (root / "OAI/NumberTheory/ExtendedRiemannHypothesis").mkdir(parents=True)
+        (root / "OAI/Unrelated").mkdir(parents=True)
+        (root / "lean-toolchain").write_text(P["toolchain"] + "\n")
+        (root / "lake-manifest.json").write_text(json.dumps({"packages": [{"name": "mathlib", "rev": P["mathlib_rev"]}]}))
+        (root / "OAI/NumberTheory/ExtendedRiemannHypothesis/Helper.lean").write_text("import Mathlib\n-- helper\n")
+        (root / "OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean").write_text(
+            "import OAI.NumberTheory.ExtendedRiemannHypothesis.Helper\n-- main\n")
+        (root / "OAI/NumberTheory/ExtendedRiemannHypothesis/FormalConjectures.lean").write_text(
+            "/- block comment\nimport OAI.Unrelated.Ignored\n-/\n"
+            "-- import OAI.Unrelated.Ignored\n"
+            "import OAI.NumberTheory.ExtendedRiemannHypothesis.Main\n")
+        (root / "OAI/Unrelated/Ignored.lean").write_text("-- other proof in same repo\n")
+        mods = sorted([
+            "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+            "OAI.NumberTheory.ExtendedRiemannHypothesis.Helper",
+            "OAI.NumberTheory.ExtendedRiemannHypothesis.Main",
+        ], key=lambda m: m.encode())
+        lib = root / ".lake/build/lib/lean"
+        for i in (range(len(mods)) if compiled is None else compiled):
+            p = lib / (mods[i].replace(".", "/") + ".olean")
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(f"olean {mods[i]}".encode())
+            p.with_suffix(".trace").write_text("{}")
+        if extra_compiled:
+            ep = lib / "OAI/Unrelated/Ignored.olean"
+            ep.parent.mkdir(parents=True, exist_ok=True)
+            ep.write_bytes(b"unrelated")
+            ep.with_suffix(".trace").write_text("{}")
+        return mods
+
+    def test_version_and_erh_constants(self):
+        self.assertEqual(rah.VERSION, "1.5.0")
+        for v in ("1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.4.1", "1.5.0"):
+            self.assertIn(f"riemann-at-home {v}", rah.KNOWN_TOOLS)
+        self.assertIn("erh", rah.PROOFS)
+        P = rah.PROOFS["erh"]
+        self.assertEqual(P["n"], 1081)
+        self.assertEqual(P["source"], "0a7d702ba75db81ba09de7600adeefcd637588c1")
+        self.assertEqual(P["tree"], "3c4f656aec8dc5163e2d477d5c5267c50b92ab56")
+        self.assertEqual(P["toolchain"], "leanprover/lean4:v4.34.1")
+        self.assertEqual(P["mathlib_rev"], "d13f23b723b8a846827a245b89c10fc7d3f11612")
+        self.assertEqual(P["modules_sha256"], "fbf0f7ca239ae389c2bd8be1782b328f7299c6dd21be9b0aa4e4b4314c9df725")
+        self.assertEqual(P["target"], "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures")
+        self.assertEqual(P["export_module"], "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures")
+        self.assertEqual(len(P["export_targets"]), 36)
+        self.assertEqual(P["exporter_tag"], "v4.34.0")
+        self.assertEqual(P["exporter_commit"], "076e8e57707e813375e8f9da8bf989799ace9680")
+        self.assertEqual(P["export_sha256"], "496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea")
+        self.assertEqual(P["export_bytes"], 1_409_299_652)
+        self.assertEqual(len(P["theorems"]), 5)
+        self.assertTrue(P.get("sparse"))
+
+    def test_import_closure_excludes_unrelated_modules_and_oleans(self):
+        root = self.tmp / "erh"
+        mods = self.fake_erh(root, compiled={0, 1}, extra_compiled=True)
+        ctx = rah.Ctx(self.ns(folder=str(root)))
+        got = rah.proof_modules(ctx.folder, ctx.p)
+        self.assertEqual(got, mods)
+        self.assertNotIn("OAI.Unrelated.Ignored", got)
+        self.assertEqual(rah.count_compiled_for(ctx), 2)
+
+    def test_multiline_axioms_and_inline_audit(self):
+        multiline = (
+            "'OAI.NumberTheory.ExtendedRiemannHypothesis.riemannHypothesis' depends on axioms: [propext,\n"
+            " Classical.choice,\n"
+            " Quot.sound]\n"
+            "'OAI.NumberTheory.GRH.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'OAI.NumberTheory.ERH.extended_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            "'OAI.NumberTheory.ExtendedRiemannHypothesis.exists_heckeLFunction' depends on axioms: [propext,\n"
+            " Classical.choice,\n"
+            " Quot.sound]\n"
+            "'OAI.NumberTheory.ExtendedRiemannHypothesis.exists_artinLFunction' depends on axioms: [propext,\n"
+            " Classical.choice,\n"
+            " Quot.sound]\n"
+        )
+        ctx = rah.Ctx(self.ns(folder=str(self.tmp / "erh")))
+        self.assertEqual(sorted(rah.proof_axioms(ctx, multiline)), sorted(rah.EXPECTED_AXIOMS))
+        # Missing one theorem returns None
+        partial = "\n".join(multiline.splitlines()[:-3])
+        self.assertIsNone(rah.proof_axioms(ctx, partial))
+        # Inline audit writes ctx.p['audit_lean'] to ctx.home/audit/Audit.lean
+        (self.tmp / "erh").mkdir(parents=True, exist_ok=True)
+        ctx.logs.mkdir(parents=True, exist_ok=True)
+        seen = {}
+        def fake_run(cmd, **kw):
+            seen["cmd"] = cmd
+            return types.SimpleNamespace(returncode=0)
+        with unittest.mock.patch.object(rah.subprocess, "run", fake_run):
+            rc = rah.axiom_check(ctx)
+        self.assertEqual(rc, 0)
+        written = (ctx.home / "audit/Audit.lean").read_text()
+        self.assertIn("import OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures", written)
+        for th in rah.PROOFS["erh"]["theorems"]:
+            self.assertIn(f"#print axioms {th}", written)
+
+    def test_exporter_command_uses_proof_export_module_and_toolchain(self):
+        root = self.tmp / "erh"
+        self.fake_erh(root, compiled={0})
+        ctx = rah.Ctx(self.ns(folder=str(root)))
+        a = types.SimpleNamespace(exporter="/bin/fake-exp", fast_exit=True, parallel=False)
+        cmd = rah.exporter_command(ctx, a)
+        self.assertEqual(cmd[1], rah.PROOFS["erh"]["export_module"])
+        self.assertEqual(cmd[2], "--")
+        self.assertEqual(cmd[3:], rah.PROOFS["erh"]["export_targets"])
+        # export_check verifies proof's own toolchain (4.34.1), not hardcoded 17M 4.33.1
+        fake_exp = self.tmp / "fake_exp.sh"
+        fake_exp.write_text('#!/bin/sh\necho \'{"meta":{"lean":{"version":"4.34.1"}}}\'\n')
+        fake_exp.chmod(0o755)
+        res = rah.export_check(ctx, types.SimpleNamespace(exporter=str(fake_exp)))
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(res["lean_version"], "4.34.1")
+
+    def test_setup_choices_include_erh_and_all(self):
+        self.assertIn("ERH", rah.SETUP_QUESTION)
+        self.assertIn("challenge statements", rah.SETUP_QUESTION.lower())
+        self.assertNotIn("\u2014", rah.SETUP_QUESTION)
+        self.assertEqual(rah.setup_choice(rah.Ctx(self.ns(proof="erh")), self.ns(proof="erh")), ["erh"])
+        self.assertEqual(rah.setup_choice(rah.Ctx(self.ns(proof="both")), self.ns(proof="both")), ["300k", "17m"])
+        self.assertEqual(rah.setup_choice(rah.Ctx(self.ns(proof="all")), self.ns(proof="all")), ["erh", "300k", "17m"])
+
+    def test_setup_git_sparse_checkout(self):
+        src = self.tmp / "remote"
+        (src / "lean/OAI").mkdir(parents=True)
+        (src / "preprints").mkdir(parents=True)
+        (src / "lean/lean-toolchain").write_text(rah.PROOFS["erh"]["toolchain"] + "\n")
+        (src / "lean/lake-manifest.json").write_text(json.dumps({"packages": [{"name": "mathlib", "rev": rah.PROOFS["erh"]["mathlib_rev"]}]}))
+        (src / "lean/OAI/A.lean").write_text("-- a\n")
+        (src / "preprints/huge.bin").write_bytes(b"x" * 1024)
+        subprocess.run(["git", "init", "-q", str(src)], check=True)
+        subprocess.run(["git", "-C", str(src), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(src), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "init"], check=True)
+        head = subprocess.check_output(["git", "-C", str(src), "rev-parse", "HEAD"], text=True).strip()
+        tree = subprocess.check_output(["git", "-C", str(src), "rev-parse", "HEAD:lean"], text=True).strip()
+        dest = self.tmp / "erh-out"
+        a = types.SimpleNamespace(folder=str(dest), logs=None, proof="erh", source_url=str(src), skip_cache=True, force_cache=False)
+        with unittest.mock.patch.dict(rah.PROOFS["erh"], {"source": head, "tree": tree}), \
+                unittest.mock.patch.object(rah, "install_lean", lambda *x, **k: None), \
+                contextlib.redirect_stdout(io.StringIO()):
+            rah.setup_git(rah.Ctx(a, proof="erh"), a)
+        self.assertTrue((dest / "OAI/A.lean").exists())
+        self.assertFalse((dest / "preprints").exists())
+        meta = json.loads((dest / rah.SOURCE_FILE).read_text())
+        self.assertEqual((meta["commit"], meta["tree"]), (head, tree))
+
+    def test_real_folders_readonly(self):
+        """BUILDER.md rule 3: read-only check on both real 17M and 300K folders if present."""
+        for pk in ("17m", "300k"):
+            folder = Path(rah.PROOFS[pk]["folders"].get(os.uname().sysname, "/nonexistent"))
+            if not folder.exists():
+                continue
+            self.assertEqual(rah.proof_of_folder(folder), pk)
+            self.assertEqual(rah.toolchain_of(folder), rah.PROOFS[pk]["toolchain"])
+            self.assertEqual(rah.mathlib_rev_of(folder), rah.PROOFS[pk]["mathlib_rev"])
+

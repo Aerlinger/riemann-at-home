@@ -11,5 +11,5 @@ assert whole, "fixture has no whole build"
 for who, p in whole:
     assert isinstance(p.get("build_seconds"), int) and p["build_seconds"] > 0, (who, p)
 page = (here.parent.parent / "docs" / "index.html").read_text()
-assert "fastestOf" in page and "fastest ${which === \"17m\" ? \"17M\" : \"300K\"} build" in page and ".fastest{" in page
+assert "fastestOf" in page and "fastest ${PLAB[which]} build" in page and ".fastest{" in page
 print("  whole builds with exact seconds:", len(whole))

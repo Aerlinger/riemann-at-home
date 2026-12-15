@@ -234,7 +234,7 @@ Mathlib's RiemannHypothesis; proved theorem is exactly that statement) are their
   A whole-proof build whose export is in progress is listed in `running`.
 - Known tools: "riemann-at-home 1.0.0", "riemann-at-home 1.1.0", "riemann-at-home 1.2.0" (see "Tool 1.2.0"),
   "riemann-at-home 1.3.0" (see "Tool 1.3.0"), "riemann-at-home 1.4.0" (see "Tool 1.4.0"),
-  "riemann-at-home 1.4.1" (see "Tool 1.4.1").
+  "riemann-at-home 1.4.1" (see "Tool 1.4.1"), "riemann-at-home 1.5.0" (see "Tool 1.5.0 and the ERH proof").
 
 ## Tool 1.2.0 (2026-11-28)
 
@@ -260,6 +260,40 @@ Mathlib's RiemannHypothesis; proved theorem is exactly that statement) are their
 - An unfinished build never gets a new id, so resuming never splits one run in two.
 - Nothing changes in the record format or in the bot's checks: "Fastest build per person" already ranks each
   person's fastest whole build, from any computer or build.
+
+## Tool 1.5.0 and the ERH proof (2026-12-14)
+
+- Third proof `"erh"` (label `"ERH"`): OpenAI's Lean formalization of the Extended Riemann Hypothesis
+  (`https://github.com/openai/math`, Apache-2.0, `lean/` folder), verified against Andrew Sutherland's page
+  (`https://math.mit.edu/~drew/erh/`).
+- Honest scope: these checks cover OpenAI's challenge statements and confirm they compile and depend only on the
+  three standard axioms. Whether those challenge statements say what the papers claim is a separate question.
+- Pinned constants:
+  - `"proof": "erh"`, `"source_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1"` (`lean/` tree
+    `3c4f656aec8dc5163e2d477d5c5267c50b92ab56`, cloned with git sparse checkout of `lean/`).
+  - `"toolchain": "leanprover/lean4:v4.34.1"`, `"mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612"`.
+  - `"build_folder"`: macOS `/Users/Shared/riemann-at-home/erh`, Linux `/opt/riemann-at-home/erh`.
+  - Module list `bot/modules-erh.txt` (published as `docs/modules-erh.txt`): the exact 1,081-module import closure of
+    `OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures` and `OAI.NumberTheory.ExtendedRiemannHypothesis.Main`
+    within `lean/` (199,784 lines, sorted byte-wise), sha256
+    `fbf0f7ca239ae389c2bd8be1782b328f7299c6dd21be9b0aa4e4b4314c9df725`.
+  - Build target: `lake build OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures` (ERH builds with Lake;
+    `--ninja` reads `lakefile.toml` and refuses cleanly when absent).
+  - Axiom audit: inline `Audit.lean` checking all five theorems (`riemannHypothesis`,
+    `generalized_riemann_hypothesis`, `extended_riemann_hypothesis`, `exists_heckeLFunction`, `exists_artinLFunction`);
+    expected axioms are `["propext", "Classical.choice", "Quot.sound"]`.
+  - Reference export (`ExtendedRiemannHypothesis`, `lean4export v4.34.0` commit
+    `076e8e57707e813375e8f9da8bf989799ace9680`, built with Lean `v4.34.1`, 36 targets):
+    `export_sha256` `496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea`,
+    `export_bytes` `1,409,299,652` (streamed; ~69 s and ~9 GB peak RAM on Apple M5 Max).
+  - Like 300K, ERH has no Levels (`checkers` are 17M-only); any well-formed `export_sha256` is accepted on a whole
+    ERH build, and a match earns the `ERH EXPORT REPRODUCED` badge (`kind: "exporterh"`). A whole ERH build with the
+    three standard axioms earns `ERH BUILT` (`kind: "erh"`).
+- Ranking weights (`bot/rahbot` `place()`): strict lexicographic proof weight in `PROOFS` order (`17m` = 4, `300k` = 2,
+  `erh` = 1), so `300k+erh` (weight 3) never ranks above `17m` (weight 4). Existing ranks for all 17M and 300K
+  builders are unchanged.
+- `data.json` adds `"export_erh"` with the same shape as `"export_300k"`, and ledger keys `"whole_erh"`, `"hours_erh"`.
+- Known tools now include `"riemann-at-home 1.5.0"`; all older 1.x records remain accepted.
 
 ## Tool 1.4.1 (2026-11-30)
 
