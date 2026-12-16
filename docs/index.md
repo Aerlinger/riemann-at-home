@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-16T23:07:40Z
+- Updated: 2026-12-16T23:22:26Z
 
 ## Totals
 
@@ -17,39 +17,42 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Modules built 3 or more times: 175,187
 - Whole proofs finished (17M): 35
 - Whole proofs finished (300K): 67
-- Whole proofs finished (ERH): 0
+- Whole proofs finished (ERH): 1
 
 ## Leaderboard
 
+### All three proofs built
+
+1. DenysPiven (github.com/DenysPiven): 17M: all 175,187 modules in 92.4 h; 300K: all 803 modules in 0.6 h; ERH: all 1,081 modules in 0.1 h, Apple M4 Pro
+
 ### Both proofs built
 
-1. derek-blanchette (github.com/derek-blanchette): 17M: all 175,187 modules in 18.7 h; 300K: all 803 modules in 0.4 h, AMD Ryzen 9 5950X 16-Core Processor, export reproduced, signed the joint statement
-2. ericpruitt (github.com/ericpruitt): 17M: all 175,187 modules in 9.0 h; 300K: all 803 modules in 0.1 h, AMD Ryzen Threadripper PRO 9975WX 32-Cores, export reproduced, signed the joint statement
-3. Fornax96 (github.com/Fornax96): 17M: all 175,187 modules in 15.9 h; 300K: all 803 modules in 0.3 h, AMD Ryzen 9 7900X3D 12-Core Processor, export reproduced, signed the joint statement
-4. rib3ye (github.com/rib3ye): 17M: all 175,187 modules in 48.6 h; 300K: all 803 modules in 0.7 h, Apple M2 Max, export reproduced
-5. xangma (github.com/xangma): 17M: all 175,187 modules in 16.4 h; 300K: all 803 modules in 0.3 h, AMD Ryzen Threadripper PRO 3995WX 64-Cores, export reproduced, signed the joint statement
-6. lupine.sh: 17M: all 175,187 modules in 9.9 h; 300K: all 803 modules in 0.3 h, Lupine CI, export reproduced, signed the joint statement
-7. JustinAzoff (github.com/JustinAzoff): 17M: all 175,187 modules in 12.9 h; 300K: all 803 modules in 0.2 h, Oxide Virtual Turin-like Processor, export reproduced, signed the joint statement
-8. apoland (github.com/apoland): 17M: all 175,187 modules in 31.0 h; 300K: all 803 modules in 0.9 h, AMD EPYC (Naples) 32-Core Processor, export reproduced, signed the joint statement
-9. bendian64 (github.com/bendian64): 17M: all 175,187 modules in 17.0 h; 300K: all 803 modules in 0.9 h, Linux 7.2.13-200.fc44.ppc64le, export reproduced, signed the joint statement
-10. rcland12 (github.com/rcland12): 17M: all 175,187 modules in 9.8 h; 300K: all 803 modules in 0.3 h, AMD EPYC 7742 64-Core Processor, export reproduced, signed the joint statement
-11. Genbox (github.com/Genbox): 17M: all 175,187 modules in 88.1 h; 300K: all 803 modules in 0.3 h, 12th Gen Intel(R) Core(TM) i7-12700K, export reproduced, signed the joint statement
-12. talonius (github.com/talonius): 17M: all 175,187 modules in 18.7 h; 300K: all 803 modules in 0.2 h, AMD Ryzen 9 9950X3D 16-Core Processor, export reproduced, signed the joint statement
-13. Ayake: 17M: all 175,187 modules in 18.2 h; 300K: all 803 modules in 0.6 h, AMD EPYC 7402 24-Core Processor, export reproduced, signed the joint statement
-14. nwinter (github.com/nwinter): 17M: all 175,187 modules in 40.0 h; 300K: all 803 modules in 0.4 h, Apple M5 Ultra, export reproduced, signed the joint statement
-15. 6DammK9 (github.com/6DammK9): 17M: all 175,187 modules in 20.1 h; 300K: all 803 modules in 0.4 h, Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz, export reproduced, signed the joint statement
-16. masoud-al (github.com/masoud-al): 17M: all 175,187 modules in 17.5 h; 300K: all 803 modules in 0.2 h, AMD Ryzen 9 7900X3D 12-Core Processor, export reproduced, signed the joint statement
-17. Francois Beaune: 17M: all 175,187 modules in 59.5 h; 300K: all 803 modules in 0.6 h, AMD Ryzen Threadripper 3970X 32-Core Processor, export reproduced, signed the joint statement
-18. rogeressig: 17M: all 175,187 modules in 40.2 h; 300K: all 803 modules in 0.4 h, Apple M4 Pro, export reproduced, signed the joint statement
-19. dominik-alexander-mueller (github.com/dominik-alexander-mueller): 17M: all 175,187 modules in 94.6 h; 300K: all 803 modules in 1.5 h, Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz, export reproduced, signed the joint statement
-20. Stephen Frost: 17M: all 175,187 modules in 69.4 h; 300K: all 803 modules in 1.0 h, AMD Ryzen AI 7 350 w/ Radeon 860M, export reproduced, signed the joint statement
-21. titojankowski (github.com/titojankowski): 17M: all 175,187 modules in 64.3 h; 300K: all 803 modules in 0.2 h, Apple M5 Max, exporting now
-22. dhoeppne (github.com/dhoeppne): 17M: all 175,187 modules in 14.1 h; 300K: all 803 modules in 0.3 h, Intel(R) Xeon(R) Gold 6240 CPU @ 2.60GHz
-23. nuwanprabhath (github.com/nuwanprabhath): 17M: all 175,187 modules in 17.6 h; 300K: all 803 modules in 2.2 h, Intel(R) Core(TM) Ultra 9 285K, exporting now
-24. cardoso-neto (github.com/cardoso-neto): 17M: all 175,187 modules in 33.6 h; 300K: all 803 modules in 0.5 h, AMD Ryzen 7 7700X 8-Core Processor
-25. oliverweissl (github.com/oliverweissl): 17M: all 175,187 modules in 10.7 h; 300K: all 803 modules in 0.2 h, AMD EPYC 9354P 32-Core Processor
-26. yum-food (github.com/yum-food): 17M: all 175,187 modules in 17.4 h; 300K: all 803 modules in 0.3 h, AMD EPYC 9115 16-Core Processor
-27. DenysPiven (github.com/DenysPiven): 17M: all 175,187 modules in 92.4 h; 300K: all 803 modules in 0.6 h, Apple M4 Pro
+2. derek-blanchette (github.com/derek-blanchette): 17M: all 175,187 modules in 18.7 h; 300K: all 803 modules in 0.4 h, AMD Ryzen 9 5950X 16-Core Processor, export reproduced, signed the joint statement
+3. ericpruitt (github.com/ericpruitt): 17M: all 175,187 modules in 9.0 h; 300K: all 803 modules in 0.1 h, AMD Ryzen Threadripper PRO 9975WX 32-Cores, export reproduced, signed the joint statement
+4. Fornax96 (github.com/Fornax96): 17M: all 175,187 modules in 15.9 h; 300K: all 803 modules in 0.3 h, AMD Ryzen 9 7900X3D 12-Core Processor, export reproduced, signed the joint statement
+5. rib3ye (github.com/rib3ye): 17M: all 175,187 modules in 48.6 h; 300K: all 803 modules in 0.7 h, Apple M2 Max, export reproduced
+6. xangma (github.com/xangma): 17M: all 175,187 modules in 16.4 h; 300K: all 803 modules in 0.3 h, AMD Ryzen Threadripper PRO 3995WX 64-Cores, export reproduced, signed the joint statement
+7. lupine.sh: 17M: all 175,187 modules in 9.9 h; 300K: all 803 modules in 0.3 h, Lupine CI, export reproduced, signed the joint statement
+8. JustinAzoff (github.com/JustinAzoff): 17M: all 175,187 modules in 12.9 h; 300K: all 803 modules in 0.2 h, Oxide Virtual Turin-like Processor, export reproduced, signed the joint statement
+9. apoland (github.com/apoland): 17M: all 175,187 modules in 31.0 h; 300K: all 803 modules in 0.9 h, AMD EPYC (Naples) 32-Core Processor, export reproduced, signed the joint statement
+10. bendian64 (github.com/bendian64): 17M: all 175,187 modules in 17.0 h; 300K: all 803 modules in 0.9 h, Linux 7.2.13-200.fc44.ppc64le, export reproduced, signed the joint statement
+11. rcland12 (github.com/rcland12): 17M: all 175,187 modules in 9.8 h; 300K: all 803 modules in 0.3 h, AMD EPYC 7742 64-Core Processor, export reproduced, signed the joint statement
+12. Genbox (github.com/Genbox): 17M: all 175,187 modules in 88.1 h; 300K: all 803 modules in 0.3 h, 12th Gen Intel(R) Core(TM) i7-12700K, export reproduced, signed the joint statement
+13. talonius (github.com/talonius): 17M: all 175,187 modules in 18.7 h; 300K: all 803 modules in 0.2 h, AMD Ryzen 9 9950X3D 16-Core Processor, export reproduced, signed the joint statement
+14. Ayake: 17M: all 175,187 modules in 18.2 h; 300K: all 803 modules in 0.6 h, AMD EPYC 7402 24-Core Processor, export reproduced, signed the joint statement
+15. nwinter (github.com/nwinter): 17M: all 175,187 modules in 40.0 h; 300K: all 803 modules in 0.4 h, Apple M5 Ultra, export reproduced, signed the joint statement
+16. 6DammK9 (github.com/6DammK9): 17M: all 175,187 modules in 20.1 h; 300K: all 803 modules in 0.4 h, Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz, export reproduced, signed the joint statement
+17. masoud-al (github.com/masoud-al): 17M: all 175,187 modules in 17.5 h; 300K: all 803 modules in 0.2 h, AMD Ryzen 9 7900X3D 12-Core Processor, export reproduced, signed the joint statement
+18. Francois Beaune: 17M: all 175,187 modules in 59.5 h; 300K: all 803 modules in 0.6 h, AMD Ryzen Threadripper 3970X 32-Core Processor, export reproduced, signed the joint statement
+19. rogeressig: 17M: all 175,187 modules in 40.2 h; 300K: all 803 modules in 0.4 h, Apple M4 Pro, export reproduced, signed the joint statement
+20. dominik-alexander-mueller (github.com/dominik-alexander-mueller): 17M: all 175,187 modules in 94.6 h; 300K: all 803 modules in 1.5 h, Intel(R) Core(TM) i9-9880H CPU @ 2.30GHz, export reproduced, signed the joint statement
+21. Stephen Frost: 17M: all 175,187 modules in 69.4 h; 300K: all 803 modules in 1.0 h, AMD Ryzen AI 7 350 w/ Radeon 860M, export reproduced, signed the joint statement
+22. titojankowski (github.com/titojankowski): 17M: all 175,187 modules in 64.3 h; 300K: all 803 modules in 0.2 h, Apple M5 Max, exporting now
+23. dhoeppne (github.com/dhoeppne): 17M: all 175,187 modules in 14.1 h; 300K: all 803 modules in 0.3 h, Intel(R) Xeon(R) Gold 6240 CPU @ 2.60GHz
+24. nuwanprabhath (github.com/nuwanprabhath): 17M: all 175,187 modules in 17.6 h; 300K: all 803 modules in 2.2 h, Intel(R) Core(TM) Ultra 9 285K, exporting now
+25. cardoso-neto (github.com/cardoso-neto): 17M: all 175,187 modules in 33.6 h; 300K: all 803 modules in 0.5 h, AMD Ryzen 7 7700X 8-Core Processor
+26. oliverweissl (github.com/oliverweissl): 17M: all 175,187 modules in 10.7 h; 300K: all 803 modules in 0.2 h, AMD EPYC 9354P 32-Core Processor
+27. yum-food (github.com/yum-food): 17M: all 175,187 modules in 17.4 h; 300K: all 803 modules in 0.3 h, AMD EPYC 9115 16-Core Processor
 28. alvarezjuan (github.com/alvarezjuan): 17M: all 175,187 modules in 184 h; 300K: all 803 modules in 1.0 h, 13th Gen Intel(R) Core(TM) i9-13900H
 29. tgragnato (github.com/tgragnato): 17M: all 175,187 modules in 476 h; 300K: all 803 modules in 1.0 h, Intel(R) Celeron(R) J6413 @ 1.80GHz, exporting now
 
@@ -106,7 +109,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 ### Building now
 
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
-- Carl Aza: 488 of 803 300K modules (60.8%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
+- Carl Aza: 489 of 803 300K modules (60.9%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
 - jimjones: 65,028 of 175,187 17M modules (37.1%), Apple M2 Pro
 - Warren Jennings: 54,272 of 175,187 17M modules (31.0%), Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 - Gurisatti (github.com/Gurisatti): 44,839 of 175,187 17M modules (25.6%), Intel(R) Core(TM) Ultra 7 258V
@@ -214,7 +217,7 @@ Signatures so far: 72, in the order they first finished.
 - IbnouT (first finished 2026-11-27, added from their build record): 300K BUILT
 - rcland12 (signed 2026-11-27): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, 300K EXPORT REPRODUCED
 - Akelodaima (first finished 2026-11-27, added from their build record): 300K BUILT
-- DenysPiven (signed 2026-11-28): 17M BUILT, 300K BUILT, 300K EXPORT REPRODUCED
+- DenysPiven (signed 2026-11-28): 17M BUILT, 300K BUILT, ERH BUILT, 300K EXPORT REPRODUCED, ERH EXPORT REPRODUCED
 - masoud-al (signed 2026-11-30): 17M BUILT, 300K BUILT, EXPORT REPRODUCED
 - Ayake (signed 2026-11-28): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, RE-CHECKED: con-leche
 - FlorianPicca (first finished 2026-11-27, added from their build record): 300K BUILT

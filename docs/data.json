@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T23:07:40Z",
+ "generated": "2026-12-16T23:22:26Z",
  "n": 175187,
  "libraries": [
   [
@@ -83,10 +83,66 @@
    "source": {
     "source_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1"
    },
-   "whole_proofs": 0
+   "whole_proofs": 1
   }
  },
  "leaderboard": [
+  {
+   "name": "DenysPiven",
+   "who": "DenysPiven",
+   "level": 1,
+   "modules": 175187,
+   "whole_proof": true,
+   "build_hours": 92.394444,
+   "finished": "2026-12-01T09:55:58Z",
+   "validated_at": null,
+   "machine": "Apple M4 Pro",
+   "computers": 5,
+   "since": "2026-11-27T09:50:59Z",
+   "proofs": {
+    "17m": {
+     "modules": 175187,
+     "n": 175187,
+     "whole": true,
+     "finished": "2026-12-01T09:55:58Z",
+     "build_hours": 92.394444,
+     "build_seconds": 332620,
+     "best_seconds": 332620,
+     "best_machine": "Apple M4 Pro",
+     "computers": 1,
+     "rank": 33,
+     "machine": "Apple M4 Pro"
+    },
+    "300k": {
+     "modules": 803,
+     "n": 803,
+     "whole": true,
+     "finished": "2026-11-27T10:27:22Z",
+     "build_hours": 0.6,
+     "build_seconds": 2178,
+     "best_seconds": 1224,
+     "best_machine": "Apple M4 Pro",
+     "computers": 3,
+     "rank": 35,
+     "machine": "Apple M4 Pro"
+    },
+    "erh": {
+     "modules": 1081,
+     "n": 1081,
+     "whole": true,
+     "finished": "2026-12-16T23:12:14Z",
+     "build_hours": 0.124167,
+     "build_seconds": 447,
+     "best_seconds": 447,
+     "best_machine": "Apple M4 Pro",
+     "computers": 1,
+     "rank": 1,
+     "machine": "Apple M4 Pro"
+    }
+   },
+   "tier": "17m+300k+erh",
+   "first_whole_proof_rank": 33
+  },
   {
    "name": "xangma",
    "who": "xangma",
@@ -1393,49 +1449,6 @@
    "first_whole_proof_rank": 32
   },
   {
-   "name": "DenysPiven",
-   "who": "DenysPiven",
-   "level": 1,
-   "modules": 175187,
-   "whole_proof": true,
-   "build_hours": 92.394444,
-   "finished": "2026-12-01T09:55:58Z",
-   "validated_at": null,
-   "machine": "Apple M4 Pro",
-   "computers": 4,
-   "since": "2026-11-27T09:50:59Z",
-   "proofs": {
-    "17m": {
-     "modules": 175187,
-     "n": 175187,
-     "whole": true,
-     "finished": "2026-12-01T09:55:58Z",
-     "build_hours": 92.394444,
-     "build_seconds": 332620,
-     "best_seconds": 332620,
-     "best_machine": "Apple M4 Pro",
-     "computers": 1,
-     "rank": 33,
-     "machine": "Apple M4 Pro"
-    },
-    "300k": {
-     "modules": 803,
-     "n": 803,
-     "whole": true,
-     "finished": "2026-11-27T10:27:22Z",
-     "build_hours": 0.6,
-     "build_seconds": 2178,
-     "best_seconds": 1224,
-     "best_machine": "Apple M4 Pro",
-     "computers": 3,
-     "rank": 35,
-     "machine": "Apple M4 Pro"
-    }
-   },
-   "tier": "17m+300k",
-   "first_whole_proof_rank": 33
-  },
-  {
    "name": "alvarezjuan",
    "who": "alvarezjuan",
    "level": 1,
@@ -1520,11 +1533,11 @@
    },
    "tier": "17m+300k",
    "export": {
-    "bytes": 18670637056,
+    "bytes": 18686160896,
     "total": 61570595788,
-    "seconds": 298566,
+    "seconds": 299168,
     "done": false,
-    "left_seconds": 666480,
+    "left_seconds": 667068,
     "peak_memory_gb": 20.4
    },
    "first_whole_proof_rank": 35
@@ -3136,7 +3149,7 @@
    "since": "2026-11-27T05:57:32Z",
    "proofs": {
     "300k": {
-     "modules": 488,
+     "modules": 489,
      "n": 803,
      "whole": false,
      "finished": null,
@@ -3217,7 +3230,7 @@
   "name": "Aerlinger",
   "who": "Aerlinger",
   "modules": 3793,
-  "recorded": "2026-12-16T23:06:10Z",
+  "recorded": "2026-12-16T23:16:14Z",
   "machine": "Apple M5 Pro"
  },
  "running": [
@@ -3259,13 +3272,13 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175187,
-   "recorded": "2026-12-16T23:03:53Z",
+   "recorded": "2026-12-16T23:13:54Z",
    "export": {
-    "bytes": 18670637056,
+    "bytes": 18686160896,
     "total": 61570595788,
-    "seconds": 298566,
+    "seconds": 299168,
     "done": false,
-    "left_seconds": 666480,
+    "left_seconds": 667068,
     "peak_memory_gb": 20.4
    }
   },
@@ -3281,8 +3294,8 @@
    "name": "Carl Aza",
    "who": null,
    "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
-   "modules": 488,
-   "recorded": "2026-12-16T23:02:11Z",
+   "modules": 489,
+   "recorded": "2026-12-16T23:12:28Z",
    "proof": "300k"
   },
   {
@@ -3363,7 +3376,7 @@
    "build_id": "f909ffdb49971e82",
    "machine": "Apple M5 Pro",
    "modules": 3793,
-   "recorded": "2026-12-16T23:06:10Z"
+   "recorded": "2026-12-16T23:16:14Z"
   },
   {
    "name": "sergey9295",
@@ -4338,8 +4351,16 @@
      "label": "300K BUILT"
     },
     {
+     "kind": "erh",
+     "label": "ERH BUILT"
+    },
+    {
      "kind": "export300k",
      "label": "300K EXPORT REPRODUCED"
+    },
+    {
+     "kind": "exporterh",
+     "label": "ERH EXPORT REPRODUCED"
     }
    ],
    "level": 1,
@@ -5000,8 +5021,12 @@
  "export_erh": {
   "reference": "496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea",
   "agree_needed": 3,
-  "builders": 0,
-  "hashes": {}
+  "builders": 1,
+  "hashes": {
+   "496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea": [
+    "DenysPiven"
+   ]
+  }
  },
  "crashes": [
   {
@@ -5749,7 +5774,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-16T22:53:03Z",
+  "since": "2026-12-16T23:07:40Z",
   "gaps": []
  }
 }
