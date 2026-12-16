@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T07:22:01Z",
+ "generated": "2026-12-16T07:36:40Z",
  "n": 175187,
  "libraries": [
   [
@@ -1520,11 +1520,11 @@
    },
    "tier": "17m+300k",
    "export": {
-    "bytes": 16985780224,
+    "bytes": 17028980736,
     "total": 61570595788,
-    "seconds": 241505,
+    "seconds": 242665,
     "done": false,
-    "left_seconds": 611586,
+    "left_seconds": 612477,
     "peak_memory_gb": 19.6
    },
    "first_whole_proof_rank": 35
@@ -3217,7 +3217,7 @@
   "name": "Carl Aza",
   "who": null,
   "modules": 474,
-  "recorded": "2026-12-16T07:14:10Z",
+  "recorded": "2026-12-16T07:34:57Z",
   "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
   "proof": "300k"
  },
@@ -3260,13 +3260,13 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175187,
-   "recorded": "2026-12-16T07:12:59Z",
+   "recorded": "2026-12-16T07:32:56Z",
    "export": {
-    "bytes": 16985780224,
+    "bytes": 17028980736,
     "total": 61570595788,
-    "seconds": 241505,
+    "seconds": 242665,
     "done": false,
-    "left_seconds": 611586,
+    "left_seconds": 612477,
     "peak_memory_gb": 19.6
    }
   },
@@ -3283,7 +3283,7 @@
    "who": null,
    "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
    "modules": 474,
-   "recorded": "2026-12-16T07:14:10Z",
+   "recorded": "2026-12-16T07:34:57Z",
    "proof": "300k"
   },
   {
@@ -5750,7 +5750,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-16T07:07:20Z",
+  "since": "2026-12-16T07:22:01Z",
   "gaps": []
  }
 }
