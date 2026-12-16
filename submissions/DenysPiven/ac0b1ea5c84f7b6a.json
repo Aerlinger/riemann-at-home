@@ -1,0 +1,33 @@
+{
+  "format": "rah/build/1",
+  "tool": "riemann-at-home 1.5.0",
+  "proof": "erh",
+  "source_commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "build_folder": "/Users/Shared/riemann-at-home/erh",
+  "build_id": "ac0b1ea5c84f7b6a",
+  "machine": {
+    "os": "Darwin 27.2.0",
+    "arch": "arm64",
+    "cpu": "Apple M4 Pro",
+    "cores": 14
+  },
+  "started": "2026-12-16T23:01:13Z",
+  "recorded": "2026-12-16T23:12:14Z",
+  "busy_seconds": 447,
+  "modules_compiled": 1081,
+  "bitmap_b64": "H4sIAAAAAAACE/v/f1AARgDU9Ak4iAAAAA==",
+  "olean_digest": "0fc46400bfc8a885048f7ede036eac3823f35c3e490e2beed8fcf63b3e436d17",
+  "whole_proof": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "final": true,
+  "export_sha256": "496f3f5c8d6c1e6eabbbbdccc66b1eeece90d519477a00db25fe74515adb46ea",
+  "export_bytes": 1409299652,
+  "export_exporter": "lean4export v4.34.0",
+  "export_fast_exit": true
+}
