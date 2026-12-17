@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T22:44:34Z",
+ "generated": "2026-12-17T22:59:36Z",
  "n": 175187,
  "libraries": [
   [
@@ -1533,11 +1533,11 @@
    },
    "tier": "17m+300k",
    "export": {
-    "bytes": 20598358016,
+    "bytes": 20617953280,
     "total": 61570595788,
-    "seconds": 383276,
+    "seconds": 384421,
     "done": false,
-    "left_seconds": 745458,
+    "left_seconds": 746669,
     "peak_memory_gb": 21.4
    },
    "first_whole_proof_rank": 35
@@ -3227,11 +3227,11 @@
   }
  ],
  "latest": {
-  "name": "Aerlinger",
-  "who": "Aerlinger",
-  "modules": 3793,
-  "recorded": "2026-12-17T22:43:10Z",
-  "machine": "Apple M5 Pro"
+  "name": "tgragnato",
+  "who": "tgragnato",
+  "modules": 175187,
+  "recorded": "2026-12-17T22:55:13Z",
+  "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz"
  },
  "running": [
   {
@@ -3272,13 +3272,13 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175187,
-   "recorded": "2026-12-17T22:35:16Z",
+   "recorded": "2026-12-17T22:55:13Z",
    "export": {
-    "bytes": 20598358016,
+    "bytes": 20617953280,
     "total": 61570595788,
-    "seconds": 383276,
+    "seconds": 384421,
     "done": false,
-    "left_seconds": 745458,
+    "left_seconds": 746669,
     "peak_memory_gb": 21.4
    }
   },
@@ -3295,7 +3295,7 @@
    "who": null,
    "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
    "modules": 518,
-   "recorded": "2026-12-17T22:41:34Z",
+   "recorded": "2026-12-17T22:52:24Z",
    "proof": "300k"
   },
   {
@@ -3376,7 +3376,7 @@
    "build_id": "f909ffdb49971e82",
    "machine": "Apple M5 Pro",
    "modules": 3793,
-   "recorded": "2026-12-17T22:43:10Z"
+   "recorded": "2026-12-17T22:53:14Z"
   },
   {
    "name": "sergey9295",
@@ -5774,7 +5774,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-17T22:29:50Z",
+  "since": "2026-12-17T22:44:34Z",
   "gaps": []
  }
 }
