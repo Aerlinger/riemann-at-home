@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T13:22:13Z",
+ "generated": "2026-12-18T13:37:14Z",
  "n": 175187,
  "libraries": [
   [
@@ -1533,11 +1533,11 @@
    },
    "tier": "17m+300k",
    "export": {
-    "bytes": 21520805888,
+    "bytes": 21528719360,
     "total": 61570595788,
-    "seconds": 436171,
+    "seconds": 436698,
     "done": false,
-    "left_seconds": 795878,
+    "left_seconds": 796409,
     "peak_memory_gb": 21.8
    },
    "first_whole_proof_rank": 35
@@ -3227,11 +3227,12 @@
   }
  ],
  "latest": {
-  "name": "tgragnato",
-  "who": "tgragnato",
-  "modules": 175187,
-  "recorded": "2026-12-18T13:16:03Z",
-  "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz"
+  "name": "Carl Aza",
+  "who": null,
+  "modules": 530,
+  "recorded": "2026-12-18T13:36:33Z",
+  "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+  "proof": "300k"
  },
  "running": [
   {
@@ -3272,13 +3273,13 @@
    "build_id": "df413341ab8f5ce9",
    "machine": "Intel(R) Celeron(R) J6413 @ 1.80GHz",
    "modules": 175187,
-   "recorded": "2026-12-18T13:16:03Z",
+   "recorded": "2026-12-18T13:26:00Z",
    "export": {
-    "bytes": 21520805888,
+    "bytes": 21528719360,
     "total": 61570595788,
-    "seconds": 436171,
+    "seconds": 436698,
     "done": false,
-    "left_seconds": 795878,
+    "left_seconds": 796409,
     "peak_memory_gb": 21.8
    }
   },
@@ -3295,7 +3296,7 @@
    "who": null,
    "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
    "modules": 530,
-   "recorded": "2026-12-18T13:15:39Z",
+   "recorded": "2026-12-18T13:36:33Z",
    "proof": "300k"
   },
   {
@@ -5774,7 +5775,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-18T13:07:11Z",
+  "since": "2026-12-18T13:22:13Z",
   "gaps": []
  }
 }
