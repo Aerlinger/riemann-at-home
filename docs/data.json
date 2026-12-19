@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T03:22:13Z",
+ "generated": "2026-12-19T05:50:57Z",
  "n": 175187,
  "libraries": [
   [
@@ -3219,12 +3219,11 @@
   }
  ],
  "latest": {
-  "name": "Carl Aza",
-  "who": null,
-  "modules": 539,
-  "recorded": "2026-12-19T03:12:03Z",
-  "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
-  "proof": "300k"
+  "name": "Aerlinger",
+  "who": "Aerlinger",
+  "modules": 3793,
+  "recorded": "2026-12-19T05:46:22Z",
+  "machine": "Apple M5 Pro"
  },
  "running": [
   {
@@ -3353,7 +3352,7 @@
    "build_id": "f909ffdb49971e82",
    "machine": "Apple M5 Pro",
    "modules": 3793,
-   "recorded": "2026-12-19T01:43:19Z"
+   "recorded": "2026-12-19T05:46:22Z"
   },
   {
    "name": "sergey9295",
@@ -5751,7 +5750,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-19T03:07:27Z",
+  "since": "2026-12-19T03:22:13Z",
   "gaps": []
  }
 }
