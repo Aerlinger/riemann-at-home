@@ -8,7 +8,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Code and instructions: https://github.com/riemann-at-home/riemann-at-home
 - Discuss on Hacker News: https://news.ycombinator.com/item?id=50594006
 - Raw data: https://riemann-at-home.github.io/riemann-at-home/data.json (format: CONTRACT.md in the repository)
-- Updated: 2026-12-22T12:12:56Z
+- Updated: 2026-12-22T12:27:45Z
 
 ## Totals
 
@@ -17,7 +17,7 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 - Modules built 3 or more times: 175,187
 - Whole proofs finished (17M): 35
 - Whole proofs finished (300K): 67
-- Whole proofs finished (ERH): 1
+- Whole proofs finished (ERH): 2
 
 ## Leaderboard
 
@@ -106,9 +106,12 @@ Levent Alpöge's Lean proof of the Riemann Hypothesis (17M) has 175,187 modules.
 72. Scottl4-lab (github.com/Scottl4-lab): 300K: all 803 modules in 303 h, Intel(R) Core(TM) i7-7600U CPU @ 2.80GHz
 73. anand180 (github.com/anand180): 300K: all 803 modules in 1.3 h, Apple M4 Max
 
+### ERH proof built
+
+74. darrina (github.com/darrina): ERH: all 1,081 modules in 6.0 h, Linux 6.18.60+rpt-rpi-2712
+
 ### Building now
 
-- darrina (github.com/darrina): 1,080 of 1,081 ERH modules (99.9%), Linux 6.18.60+rpt-rpi-2712
 - Carl Aza: 632 of 803 300K modules (78.7%), Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz
 - bha: 614 of 803 300K modules (76.5%), 11th Gen Intel(R) Core(TM) i5-11600K @ 3.90GHz
 - jimjones: 65,028 of 175,187 17M modules (37.1%), Apple M2 Pro
@@ -174,7 +177,7 @@ We do not certify the mathematics. That the theorems state the Riemann Hypothesi
 
 We join the Lean and Mathlib communities in congratulating Levent Alpöge.
 
-Signatures so far: 72, in the order they first finished.
+Signatures so far: 73, in the order they first finished.
 - xangma (signed 2026-11-25): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, 300K EXPORT REPRODUCED
 - jasonhansel (signed 2026-11-23): 17M BUILT, EXPORT REPRODUCED, RE-CHECKED: con-leche
 - derek-blanchette (signed 2026-11-23): 17M BUILT, 300K BUILT, EXPORT REPRODUCED, 300K EXPORT REPRODUCED
@@ -247,6 +250,7 @@ Signatures so far: 72, in the order they first finished.
 - NONEBBK (signed 2026-12-01): 300K BUILT, 300K EXPORT REPRODUCED
 - Scottl4-lab (signed 2026-12-12): 300K BUILT
 - anand180 (first finished 2026-12-13, added from their build record): 300K BUILT, 300K EXPORT REPRODUCED
+- darrina (signed 2026-12-22): ERH BUILT
 
 Signing is on by default when a build qualifies; withdraw any time with `riemann-at-home sign --cancel`, or ask in an issue to be removed.
 
