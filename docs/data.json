@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T12:27:45Z",
+ "generated": "2026-12-22T12:42:27Z",
  "n": 175187,
  "libraries": [
   [
@@ -2987,9 +2987,22 @@
    "finished": null,
    "validated_at": null,
    "machine": "Linux 6.18.60+rpt-rpi-2712",
-   "computers": 1,
+   "computers": 2,
    "since": "2026-12-22T06:08:30Z",
    "proofs": {
+    "300k": {
+     "modules": 3,
+     "n": 803,
+     "whole": false,
+     "finished": null,
+     "build_hours": null,
+     "build_seconds": null,
+     "best_seconds": null,
+     "best_machine": null,
+     "computers": 1,
+     "rank": null,
+     "machine": "Linux 6.18.60+rpt-rpi-2712"
+    },
     "erh": {
      "modules": 1081,
      "n": 1081,
@@ -3141,7 +3154,7 @@
    "since": "2026-11-27T05:57:32Z",
    "proofs": {
     "300k": {
-     "modules": 632,
+     "modules": 633,
      "n": 803,
      "whole": false,
      "finished": null,
@@ -3251,10 +3264,10 @@
  "latest": {
   "name": "darrina",
   "who": "darrina",
-  "modules": 1081,
-  "recorded": "2026-12-22T12:18:55Z",
+  "modules": 3,
+  "recorded": "2026-12-22T12:39:14Z",
   "machine": "Linux 6.18.60+rpt-rpi-2712",
-  "proof": "erh"
+  "proof": "300k"
  },
  "running": [
   {
@@ -3293,8 +3306,8 @@
    "name": "Carl Aza",
    "who": null,
    "machine": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
-   "modules": 632,
-   "recorded": "2026-12-22T12:17:49Z",
+   "modules": 633,
+   "recorded": "2026-12-22T12:38:30Z",
    "proof": "300k"
   },
   {
@@ -3384,6 +3397,15 @@
    "machine": "Apple M5 Pro",
    "modules": 3793,
    "recorded": "2026-12-22T04:22:31Z"
+  },
+  {
+   "name": "darrina",
+   "who": "darrina",
+   "build_id": "ca22869201f1d5b4",
+   "machine": "Linux 6.18.60+rpt-rpi-2712",
+   "modules": 3,
+   "recorded": "2026-12-22T12:39:14Z",
+   "proof": "300k"
   },
   {
    "name": "sergey9295",
@@ -5797,7 +5819,7 @@
   }
  ],
  "recent": {
-  "since": "2026-12-22T12:12:56Z",
+  "since": "2026-12-22T12:27:45Z",
   "gaps": []
  }
 }
